@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#116149">
+  <title>Marché Facile — Achte ak vann san konplikasyon</title>
+  <meta name="description" content="Marché Facile, mache sou entènèt ann Ayiti. Achte ak vann san konplikasyon.">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--green:#116149;--green2:#0b4937;--mint:#e8f4ee;--ink:#18231f;--muted:#68756f;--line:#e5ebe7;--bg:#f7faf8;--white:#fff;--orange:#f3a33b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}
+    .top{background:var(--green2);color:#fff;text-align:center;padding:8px 12px;font-size:12px}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-weight:850;font-size:21px;white-space:nowrap}
+    .logo{width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px}
+    .search{flex:1;display:flex;min-width:100px;background:#f2f6f3;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .search input{border:0;background:transparent;padding:12px;width:100%;outline:none}
+    .search button{border:0;background:var(--green);color:white;padding:0 17px}
+    .nav-actions{display:flex;gap:8px;align-items:center}
+    .btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650}
+    .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+    .lang{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}
+    main{max-width:1180px;margin:24px auto;padding:0 20px}
+    .hero{background:linear-gradient(115deg,#0b4937,#177a59);border-radius:22px;padding:42px;color:white;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;overflow:hidden;min-height:250px}
+    .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:8px 0 12px;max-width:650px}
+    .hero p{font-size:16px;color:#e0f0e8;max-width:550px;line-height:1.6}
+    .hero .btn{margin-top:12px;background:#fff;color:var(--green);border:0}
+    .hero-art{display:grid;place-items:center;font-size:112px;filter:drop-shadow(0 12px 15px #073b2b66)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}
+    h2{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+    .categories{display:grid;grid-template-columns:repeat(9,minmax(90px,1fr));gap:10px}
+    .cat{background:white;border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;min-width:0}
+    .cat .emoji{font-size:27px;display:block;margin-bottom:7px}.cat span:last-child{font-size:12px;font-weight:650;line-height:1.25;display:block}
+    .empty{background:white;border:1px dashed #cbd8d0;border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+    .empty strong{display:block;color:var(--ink);margin-bottom:6px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+    .feature{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}
+    .feature b{display:block;margin:8px 0 5px}.feature p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+    footer{background:#102f26;color:#dbe9e1;margin-top:45px;padding:28px 20px}
+    .foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+    .overlay{position:fixed;inset:0;background:#071b14a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+    .overlay.show{display:flex}.modal{background:#fff;border-radius:18px;padding:24px;width:min(100%,440px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close{border:0;background:#f0f4f1;border-radius:8px;padding:7px 11px}
+    .tabs{display:flex;background:#f1f5f2;border-radius:10px;padding:4px;margin:15px 0}
+    .tabs button{flex:1;border:0;padding:9px;border-radius:8px;background:transparent;font-weight:650;color:var(--muted)}
+    .tabs button.active{background:#fff;color:var(--green);box-shadow:0 1px 4px #0001}
+    label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+    .field{width:100%;border:1px solid #d8e1db;border-radius:10px;padding:12px;outline-color:var(--green)}
+    .wide{width:100%;margin-top:16px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+    .message{display:none;padding:10px;border-radius:9px;background:#fff4e4;color:#704b16;font-size:13px;margin-top:12px}
+    .message.show{display:block}
+    @media(max-width:900px){.categories{grid-template-columns:repeat(5,1fr)}.hero{grid-template-columns:1fr .45fr;padding:30px}.hero-art{font-size:80px}}
+    @media(max-width:650px){.nav{padding:10px 13px;gap:9px;flex-wrap:wrap}.brand{font-size:18px}.logo{width:34px;height:34px}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.nav-actions .btn{padding:9px 10px;font-size:12px}.lang{padding:8px 5px;font-size:12px}main{padding:0 13px;margin-top:15px}.hero{grid-template-columns:1fr;padding:25px 22px;min-height:0}.hero-art{display:none}.hero p{font-size:14px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:13px 5px}.features{grid-template-columns:1fr}.section-head{margin-top:24px}}
+  </style>
+</head>
+<body>
+  <div class="top" data-i18n="topline">Mache sou entènèt ann Ayiti • Pri an goud (HTG)</div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#"><span class="logo">🛍</span><span>Marché Facile</span></a>
+      <div class="search"><input id="searchInput" type="search" data-placeholder="search" placeholder="Chèche yon pwodwi..."><button id="searchBtn" aria-label="Search">⌕</button></div>
+      <div class="nav-actions">
+        <select class="lang" id="language" aria-label="Language">
+          <option value="ht">Kreyòl</option><option value="fr">Français</option><option value="en">English</option>
+        </select>
+        <button class="btn primary" id="accountBtn" data-i18n="account">Kont mwen</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div style="font-size:12px;font-weight:750;letter-spacing:1.5px;color:#b9e6d0" data-i18n="welcome">BYENVINI NAN MACHE A</div>
+        <h1 data-i18n="headline">Achte ak vann san konplikasyon.</h1>
+        <p data-i18n="intro">Dekouvri pwodwi, jwenn bon vandè, epi fè acha ou pi fasil sou Marché Facile.</p>
+        <button class="btn" id="sellerBtn" data-i18n="sell">Kòmanse vann</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">🛒</div>
+    </section>
+
+    <div class="section-head">
+      <div><h2 data-i18n="categories">Kategori pwodwi</h2><div class="sub" data-i18n="browse">Chwazi sa w ap chèche</div></div>
+    </div>
+    <section class="categories" id="categories">
+      <div class="cat"><span class="emoji">🥬</span><span data-i18n="food">Manje ak bwason</span></div>
+      <div class="cat"><span class="emoji">💄</span><span data-i18n="beauty">Bote ak kosmetik</span></div>
+      <div class="cat"><span class="emoji">👕</span><span data-i18n="clothing">Rad</span></div>
+      <div class="cat"><span class="emoji">🚗</span><span data-i18n="auto">Machin ak pyès</span></div>
+      <div class="cat"><span class="emoji">👟</span><span data-i18n="shoes">Soulye</span></div>
+      <div class="cat"><span class="emoji">⚽</span><span data-i18n="sports">Espò ak lwazi</span></div>
+      <div class="cat"><span class="emoji">🛋️</span><span data-i18n="home">Kay ak mèb</span></div>
+      <div class="cat"><span class="emoji">📱</span><span data-i18n="electronics">Telefòn ak elektwonik</span></div>
+      <div class="cat"><span class="emoji">📦</span><span data-i18n="other">Lòt pwodwi</span></div>
+    </section>
+
+    <div class="section-head">
+      <div><h2 data-i18n="products">Pwodwi yo</h2><div class="sub" data-i18n="productsSub">Pwodwi vandè yo mete sou mache a</div></div>
+    </div>
+    <section class="empty">
+      <strong data-i18n="emptyTitle">Mache a ap prepare</strong>
+      <span data-i18n="emptyText">Pwodwi yo ap parèt isit la lè vandè yo kòmanse pibliye yo.</span>
+    </section>
+
+    <section class="features">
+      <div class="feature"><span style="font-size:25px">🛍️</span><b data-i18n="f1title">Achte fasil</b><p data-i18n="f1text">Chèche pwodwi epi pase kòmand ou an kèk etap.</p></div>
+      <div class="feature"><span style="font-size:25px">🏪</span><b data-i18n="f2title">Louvri boutik ou</b><p data-i18n="f2text">Vann pwodwi ou yo epi jere kòmand kliyan ou yo.</p></div>
+      <div class="feature"><span style="font-size:25px">🚚</span><b data-i18n="f3title">Livrezon pa vandè</b><p data-i18n="f3text">Chak vandè fikse zòn, pri ak tan livrezon pa li.</p></div>
+    </section>
+  </main>
+
+  <footer><div class="foot"><strong>Marché Facile</strong><span data-i18n="slogan">Achte ak vann san konplikasyon.</span><span>© <span id="year"></span> Marché Facile</span></div></footer>
+
+  <div class="overlay" id="authOverlay">
+    <div class="modal">
+      <div class="modal-head"><h2 data-i18n="yourAccount">Kont ou</h2><button class="close" id="closeModal">✕</button></div>
+      <div class="tabs"><button id="loginTab" class="active" data-i18n="login">Konekte</button><button id="signupTab" data-i18n="signup">Enskri</button></div>
+      <form id="authForm">
+        <div id="nameWrap" style="display:none"><label for="fullName" data-i18n="fullName">Non konplè</label><input class="field" id="fullName" autocomplete="name"></div>
+        <label for="email" data-i18n="email">Imèl</label><input class="field" id="email" type="email" autocomplete="email" required>
+        <label for="password" data-i18n="password">Modpas</label><input class="field" id="password" type="password" minlength="8" autocomplete="current-password" required>
+        <button class="btn primary wide" type="submit" id="submitAuth" data-i18n="login">Konekte</button>
+      </form>
+      <div class="message" id="authMessage" role="status"></div>
+      <p class="hint" data-i18n="authHint">Pou sekirite, sèvi ak yon modpas solid. Si ou enskri, verifye imèl ou si Supabase mande sa.</p>
+    </div>
+  </div>
+
+<script>
+  // 1) Mete URL ak anon/public key pwojè Supabase marche-facile la isit la.
+  // Pa janm mete service_role key nan kòd navigatè a.
+  const SUPABASE_URL = "METE_URL_SUPABASE_ISIT";
+  const SUPABASE_ANON_KEY = "METE_ANON_PUBLIC_KEY_ISIT";
+
+  const translations = {
+    ht:{
+      topline:"Mache sou entènèt ann Ayiti • Pri an goud (HTG)",search:"Chèche yon pwodwi...",account:"Kont mwen",
+      welcome:"BYENVINI NAN MACHE A",headline:"Achte ak vann san konplikasyon.",intro:"Dekouvri pwodwi, jwenn bon vandè, epi fè acha ou pi fasil sou Marché Facile.",
+      sell:"Kòmanse vann",categories:"Kategori pwodwi",browse:"Chwazi sa w ap chèche",food:"Manje ak bwason",beauty:"Bote ak kosmetik",clothing:"Rad",auto:"Machin ak pyès",shoes:"Soulye",sports:"Espò ak lwazi",home:"Kay ak mèb",electronics:"Telefòn ak elektwonik",other:"Lòt pwodwi",
+      products:"Pwodwi yo",productsSub:"Pwodwi vandè yo mete sou mache a",emptyTitle:"Mache a ap prepare",emptyText:"Pwodwi yo ap parèt isit la lè vandè yo kòmanse pibliye yo.",
+      f1title:"Achte fasil",f1text:"Chèche pwodwi epi pase kòmand ou an kèk etap.",f2title:"Louvri boutik ou",f2text:"Vann pwodwi ou yo epi jere kòmand kliyan ou yo.",f3title:"Livrezon pa vandè",f3text:"Chak vandè fikse zòn, pri ak tan livrezon pa li.",
+      slogan:"Achte ak vann san konplikasyon.",yourAccount:"Kont ou",login:"Konekte",signup:"Enskri",fullName:"Non konplè",email:"Imèl",password:"Modpas",authHint:"Pou sekirite, sèvi ak yon modpas solid. Si ou enskri, verifye imèl ou si Supabase mande sa.",
+      needConfig:"Koneksyon Supabase poko konfigire. N ap mete URL ak anon public key pwojè ou a anvan enskripsyon an fonksyone.",nameRequired:"Tanpri antre non konplè ou.",signupSuccess:"Enskripsyon an fèt. Verifye imèl ou pou konfime kont lan.",loginSuccess:"Ou konekte avèk siksè.",genericError:"Gen yon pwoblèm. Verifye enfòmasyon yo epi eseye ankò.",searchEmpty:"Ekri non yon pwodwi pou chèche li."
+    },
+    fr:{
+      topline:"Marché en ligne en Haïti • Prix en gourdes (HTG)",search:"Rechercher un produit...",account:"Mon compte",
+      welcome:"BIENVENUE SUR LE MARCHÉ",headline:"Achetez et vendez sans complication.",intro:"Découvrez des produits, trouvez de bons vendeurs et simplifiez vos achats avec Marché Facile.",
+      sell:"Commencer à vendre",categories:"Catégories de produits",browse:"Choisissez ce que vous cherchez",food:"Alimentation et boissons",beauty:"Beauté et cosmétiques",clothing:"Vêtements",auto:"Automobile et pièces",shoes:"Chaussures",sports:"Sports et loisirs",home:"Maison et meubles",electronics:"Téléphones et électronique",other:"Autres produits",
+      products:"Produits",productsSub:"Les produits proposés par les vendeurs",emptyTitle:"La marketplace se prépare",emptyText:"Les produits apparaîtront ici lorsque les vendeurs commenceront à les publier.",
+      f1title:"Achetez facilement",f1text:"Recherchez des produits et passez commande en quelques étapes.",f2title:"Ouvrez votre boutique",f2text:"Vendez vos produits et gérez les commandes de vos clients.",f3title:"Livraison par le vendeur",f3text:"Chaque vendeur définit ses zones, ses tarifs et ses délais de livraison.",
+      slogan:"Achetez et vendez sans complication.",yourAccount:"Votre compte",login:"Connexion",signup:"Inscription",fullName:"Nom complet",email:"E-mail",password:"Mot de passe",authHint:"Pour votre sécurité, utilisez un mot de passe robuste. Vérifiez votre e-mail si Supabase le demande.",
+      needConfig:"Supabase n'est pas encore configuré. Ajoutez l'URL et la clé anon publique de votre projet avant d'activer l'inscription.",nameRequired:"Veuillez saisir votre nom complet.",signupSuccess:"Inscription effectuée. Vérifiez votre e-mail pour confirmer votre compte.",loginSuccess:"Connexion réussie.",genericError:"Une erreur est survenue. Vérifiez les informations et réessayez.",searchEmpty:"Saisissez le nom d'un produit à rechercher."
+    },
+    en:{
+      topline:"Online marketplace in Haiti • Prices in gourdes (HTG)",search:"Search for a product...",account:"My account",
+      welcome:"WELCOME TO THE MARKET",headline:"Buy and sell without the hassle.",intro:"Discover products, find great sellers, and make shopping easier with Marché Facile.",
+      sell:"Start selling",categories:"Product categories",browse:"Choose what you're looking for",food:"Food and drinks",beauty:"Beauty and cosmetics",clothing:"Clothing",auto:"Automotive and parts",shoes:"Shoes",sports:"Sports and leisure",home:"Home and furniture",electronics:"Phones and electronics",other:"Other products",
+      products:"Products",productsSub:"Products listed by sellers",emptyTitle:"The marketplace is getting ready",emptyText:"Products will appear here when sellers start listing them.",
+      f1title:"Easy shopping",f1text:"Find products and place an order in a few steps.",f2title:"Open your store",f2text:"Sell your products and manage customer orders.",f3title:"Seller-managed delivery",f3text:"Each seller sets their own delivery areas, fees, and times.",
+      slogan:"Buy and sell without the hassle.",yourAccount:"Your account",login:"Log in",signup:"Sign up",fullName:"Full name",email:"Email",password:"Password",authHint:"For security, use a strong password. Check your email if Supabase asks you to confirm your account.",
+      needConfig:"Supabase is not configured yet. Add your project's URL and anon public key before sign-up can work.",nameRequired:"Please enter your full name.",signupSuccess:"Sign-up submitted. Check your email to confirm your account.",loginSuccess:"You are now signed in.",genericError:"Something went wrong. Check your details and try again.",searchEmpty:"Enter a product name to search."
+    }
+  };
+  let lang = localStorage.getItem("mf_lang") || "ht";
+  let mode = "login";
+  const $ = id => document.getElementById(id);
+  function t(key){return translations[lang][key] || translations.ht[key] || key}
+  function applyLanguage(){
+    document.documentElement.lang=lang;
+    document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+    document.querySelectorAll("[data-placeholder]").forEach(el=>el.placeholder=t(el.dataset.placeholder));
+    $("language").value=lang;
+    $("submitAuth").textContent=mode==="login"?t("login"):t("signup");
+  }
+  function setMode(next){
+    mode=next;
+    $("loginTab").classList.toggle("active",mode==="login");
+    $("signupTab").classList.toggle("active",mode==="signup");
+    $("nameWrap").style.display=mode==="signup"?"block":"none";
+    $("submitAuth").textContent=t(mode==="login"?"login":"signup");
+    $("password").autocomplete=mode==="login"?"current-password":"new-password";
+    $("authMessage").classList.remove("show");
+  }
+  function openAuth(next="login"){
+    setMode(next);$("authOverlay").classList.add("show");
+  }
+  $("language").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("mf_lang",lang);applyLanguage()});
+  $("accountBtn").addEventListener("click",()=>openAuth("login"));
+  $("sellerBtn").addEventListener("click",()=>openAuth("signup"));
+  $("closeModal").addEventListener("click",()=>$("authOverlay").classList.remove("show"));
+  $("authOverlay").addEventListener("click",e=>{if(e.target===$("authOverlay"))$("authOverlay").classList.remove("show")});
+  $("loginTab").addEventListener("click",()=>setMode("login"));
+  $("signupTab").addEventListener("click",()=>setMode("signup"));
+  $("year").textContent=new Date().getFullYear();
+  $("searchBtn").addEventListener("click",()=>alert(t("searchEmpty")));
+  $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")alert(t("searchEmpty"))});
+
+  $("authForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const box=$("authMessage");box.textContent="";box.classList.remove("show");
+    if(SUPABASE_URL.startsWith("METE_") || SUPABASE_ANON_KEY.startsWith("METE_")){
+      box.textContent=t("needConfig");box.classList.add("show");return;
+    }
+    const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const email=$("email").value.trim(), password=$("password").value;
+    let result;
+    if(mode==="signup"){
+      const fullName=$("fullName").value.trim();
+      if(!fullName){box.textContent=t("nameRequired");box.classList.add("show");return;}
+      result=await client.auth.signUp({email,password,options:{data:{full_name:fullName,preferred_language:lang}}});
+      if(!result.error){box.textContent=t("signupSuccess");box.classList.add("show");return;}
+    }else{
+      result=await client.auth.signInWithPassword({email,password});
+      if(!result.error){box.textContent=t("loginSuccess");box.classList.add("show");return;}
+    }
+    box.textContent=result.error?.message || t("genericError");box.classList.add("show");
+  });
+  applyLanguage();
+</script>
+</body>
+</html>
