@@ -1,5 +1,3 @@
-Marché Facile — index.html
-
 <!DOCTYPE html>
 <html lang="ht">
 <head>
@@ -11,10 +9,12 @@ Marché Facile — index.html
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root{--green:#116149;--green2:#0b4937;--mint:#e8f4ee;--ink:#18231f;--muted:#68756f;--line:#e5ebe7;--bg:#f7faf8;--white:#fff;--orange:#f3a33b}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-    button,input,select{font:inherit}button{cursor:pointer}
-    .top{background:var(--green2);color:#fff;text-align:center;padding:8px 12px;font-size:12px}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
     header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .top{background:var(--green2);color:#fff;text-align:center;padding:8px 12px;font-size:12px}
     .nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px}
     .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-weight:850;font-size:21px;white-space:nowrap}
     .logo{width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px}
@@ -24,6 +24,7 @@ Marché Facile — index.html
     .nav-actions{display:flex;gap:8px;align-items:center}
     .btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650}
     .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+    .btn:disabled{opacity:.6;cursor:wait}
     .lang{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}
     main{max-width:1180px;margin:24px auto;padding:0 20px}
     .hero{background:linear-gradient(115deg,#0b4937,#177a59);border-radius:22px;padding:42px;color:white;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;overflow:hidden;min-height:250px}
@@ -32,28 +33,40 @@ Marché Facile — index.html
     .hero .btn{margin-top:12px;background:#fff;color:var(--green);border:0}
     .hero-art{display:grid;place-items:center;font-size:112px;filter:drop-shadow(0 12px 15px #073b2b66)}
     .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}
-    h2{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+    h2{font-size:22px;margin:0}
+    .sub{color:var(--muted);font-size:13px;margin-top:4px}
     .categories{display:grid;grid-template-columns:repeat(9,minmax(90px,1fr));gap:10px}
     .cat{background:white;border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;min-width:0}
-    .cat .emoji{font-size:27px;display:block;margin-bottom:7px}.cat span:last-child{font-size:12px;font-weight:650;line-height:1.25;display:block}
+    .cat .emoji{font-size:27px;display:block;margin-bottom:7px}
+    .cat span:last-child{font-size:12px;font-weight:650;line-height:1.25;display:block}
     .empty{background:white;border:1px dashed #cbd8d0;border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
     .empty strong{display:block;color:var(--ink);margin-bottom:6px}
     .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
     .feature{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}
-    .feature b{display:block;margin:8px 0 5px}.feature p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+    .feature b{display:block;margin:8px 0 5px}
+    .feature p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
     footer{background:#102f26;color:#dbe9e1;margin-top:45px;padding:28px 20px}
     .foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
     .overlay{position:fixed;inset:0;background:#071b14a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
-    .overlay.show{display:flex}.modal{background:#fff;border-radius:18px;padding:24px;width:min(100%,440px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}
-    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close{border:0;background:#f0f4f1;border-radius:8px;padding:7px 11px}
+    .overlay.show{display:flex}
+    .modal{background:#fff;border-radius:18px;padding:24px;width:min(100%,440px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .close{border:0;background:#f0f4f1;border-radius:8px;padding:7px 11px}
     .tabs{display:flex;background:#f1f5f2;border-radius:10px;padding:4px;margin:15px 0}
     .tabs button{flex:1;border:0;padding:9px;border-radius:8px;background:transparent;font-weight:650;color:var(--muted)}
     .tabs button.active{background:#fff;color:var(--green);box-shadow:0 1px 4px #0001}
     label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
     .field{width:100%;border:1px solid #d8e1db;border-radius:10px;padding:12px;outline-color:var(--green)}
-    .wide{width:100%;margin-top:16px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
-    .message{display:none;padding:10px;border-radius:9px;background:#fff4e4;color:#704b16;font-size:13px;margin-top:12px}
+    .wide{width:100%;margin-top:16px}
+    .hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+    .message{display:none;padding:10px;border-radius:9px;background:#fff4e4;color:#704b16;font-size:13px;margin-top:12px;overflow-wrap:anywhere}
     .message.show{display:block}
+    .account-card{background:#f2f7f4;border:1px solid var(--line);border-radius:14px;padding:17px;margin-top:15px}
+    .account-avatar{width:54px;height:54px;border-radius:50%;background:var(--green);color:white;display:grid;place-items:center;font-size:23px;font-weight:750;margin-bottom:12px}
+    .account-name{font-size:19px;font-weight:750;overflow-wrap:anywhere}
+    .account-email{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin-top:4px}
+    .account-status{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:20px;background:#e0f2e8;color:#116149;font-size:12px;font-weight:700}
+    .account-info{font-size:13px;color:var(--muted);line-height:1.6;margin-top:14px}
     @media(max-width:900px){.categories{grid-template-columns:repeat(5,1fr)}.hero{grid-template-columns:1fr .45fr;padding:30px}.hero-art{font-size:80px}}
     @media(max-width:650px){.nav{padding:10px 13px;gap:9px;flex-wrap:wrap}.brand{font-size:18px}.logo{width:34px;height:34px}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.nav-actions .btn{padding:9px 10px;font-size:12px}.lang{padding:8px 5px;font-size:12px}main{padding:0 13px;margin-top:15px}.hero{grid-template-columns:1fr;padding:25px 22px;min-height:0}.hero-art{display:none}.hero p{font-size:14px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:13px 5px}.features{grid-template-columns:1fr}.section-head{margin-top:24px}}
   </style>
@@ -118,16 +131,31 @@ Marché Facile — index.html
 
   <div class="overlay" id="authOverlay">
     <div class="modal">
-      <div class="modal-head"><h2 data-i18n="yourAccount">Kont ou</h2><button class="close" id="closeModal">✕</button></div>
-      <div class="tabs"><button id="loginTab" class="active" data-i18n="login">Konekte</button><button id="signupTab" data-i18n="signup">Enskri</button></div>
-      <form id="authForm">
-        <div id="nameWrap" style="display:none"><label for="fullName" data-i18n="fullName">Non konplè</label><input class="field" id="fullName" autocomplete="name"></div>
-        <label for="email" data-i18n="email">Imèl</label><input class="field" id="email" type="email" autocomplete="email" required>
-        <label for="password" data-i18n="password">Modpas</label><input class="field" id="password" type="password" minlength="8" autocomplete="current-password" required>
-        <button class="btn primary wide" type="submit" id="submitAuth" data-i18n="login">Konekte</button>
-      </form>
-      <div class="message" id="authMessage" role="status"></div>
-      <p class="hint" data-i18n="authHint">Pou sekirite, sèvi ak yon modpas solid. Si ou enskri, verifye imèl ou si Supabase mande sa.</p>
+      <div class="modal-head"><h2 id="modalTitle" data-i18n="yourAccount">Kont ou</h2><button class="close" id="closeModal">✕</button></div>
+
+      <div id="authPanel">
+        <div class="tabs"><button id="loginTab" class="active" data-i18n="login">Konekte</button><button id="signupTab" data-i18n="signup">Enskri</button></div>
+        <form id="authForm">
+          <div id="nameWrap" style="display:none"><label for="fullName" data-i18n="fullName">Non konplè</label><input class="field" id="fullName" autocomplete="name"></div>
+          <label for="email" data-i18n="email">Imèl</label><input class="field" id="email" type="email" autocomplete="email" required>
+          <label for="password" data-i18n="password">Modpas</label><input class="field" id="password" type="password" minlength="8" autocomplete="current-password" required>
+          <button class="btn primary wide" type="submit" id="submitAuth" data-i18n="login">Konekte</button>
+        </form>
+        <div class="message" id="authMessage" role="status"></div>
+        <p class="hint" data-i18n="authHint">Pou sekirite, sèvi ak yon modpas solid. Si ou enskri, verifye imèl ou si Supabase mande sa.</p>
+      </div>
+
+      <div id="accountPanel" style="display:none">
+        <div class="account-card">
+          <div class="account-avatar" id="accountAvatar">M</div>
+          <div class="account-name" id="accountName">Itilizatè</div>
+          <div class="account-email" id="accountEmail"></div>
+          <div class="account-status" data-i18n="connectedStatus">Kont lan konekte</div>
+        </div>
+        <div class="account-info" data-i18n="accountInfo">Ou konekte sou Marché Facile. Ou kapab itilize kont sa a pou aktivite ou sou mache a.</div>
+        <button class="btn wide" id="logoutBtn" type="button" data-i18n="logout">Dekonekte</button>
+        <div class="message" id="accountMessage" role="status"></div>
+      </div>
     </div>
   </div>
 
@@ -144,7 +172,8 @@ Marché Facile — index.html
       products:"Pwodwi yo",productsSub:"Pwodwi vandè yo mete sou mache a",emptyTitle:"Mache a ap prepare",emptyText:"Pwodwi yo ap parèt isit la lè vandè yo kòmanse pibliye yo.",
       f1title:"Achte fasil",f1text:"Chèche pwodwi epi pase kòmand ou an kèk etap.",f2title:"Louvri boutik ou",f2text:"Vann pwodwi ou yo epi jere kòmand kliyan ou yo.",f3title:"Livrezon pa vandè",f3text:"Chak vandè fikse zòn, pri ak tan livrezon pa li.",
       slogan:"Achte ak vann san konplikasyon.",yourAccount:"Kont ou",login:"Konekte",signup:"Enskri",fullName:"Non konplè",email:"Imèl",password:"Modpas",authHint:"Pou sekirite, sèvi ak yon modpas solid. Si ou enskri, verifye imèl ou si Supabase mande sa.",
-      needConfig:"Koneksyon Supabase poko konfigire.",nameRequired:"Tanpri antre non konplè ou.",signupSuccess:"Enskripsyon an fèt. Verifye imèl ou pou konfime kont lan.",loginSuccess:"Ou konekte avèk siksè.",genericError:"Gen yon pwoblèm. Verifye enfòmasyon yo epi eseye ankò.",searchEmpty:"Fonksyon rechèch la poko aktive."
+      needConfig:"Koneksyon Supabase poko konfigire.",nameRequired:"Tanpri antre non konplè ou.",signupSuccess:"Enskripsyon an fèt. Verifye imèl ou pou konfime kont lan.",loginSuccess:"Ou konekte avèk siksè.",genericError:"Gen yon pwoblèm. Verifye enfòmasyon yo epi eseye ankò.",searchEmpty:"Fonksyon rechèch la poko aktive.",
+      connectedStatus:"Kont lan konekte",accountInfo:"Ou konekte sou Marché Facile. Ou kapab itilize kont sa a pou aktivite ou sou mache a.",logout:"Dekonekte",logoutSuccess:"Ou dekonekte avèk siksè.",logoutError:"Nou pa t kapab dekonekte. Tanpri eseye ankò.",userFallback:"Itilizatè"
     },
     fr:{
       topline:"Marché en ligne en Haïti • Prix en gourdes (HTG)",search:"Rechercher un produit...",account:"Mon compte",
@@ -153,7 +182,8 @@ Marché Facile — index.html
       products:"Produits",productsSub:"Les produits proposés par les vendeurs",emptyTitle:"La marketplace se prépare",emptyText:"Les produits apparaîtront ici lorsque les vendeurs commenceront à les publier.",
       f1title:"Achetez facilement",f1text:"Recherchez des produits et passez commande en quelques étapes.",f2title:"Ouvrez votre boutique",f2text:"Vendez vos produits et gérez les commandes de vos clients.",f3title:"Livraison par le vendeur",f3text:"Chaque vendeur définit ses zones, ses tarifs et ses délais de livraison.",
       slogan:"Achetez et vendez sans complication.",yourAccount:"Votre compte",login:"Connexion",signup:"Inscription",fullName:"Nom complet",email:"E-mail",password:"Mot de passe",authHint:"Pour votre sécurité, utilisez un mot de passe robuste. Vérifiez votre e-mail si Supabase le demande.",
-      needConfig:"Supabase n'est pas encore configuré.",nameRequired:"Veuillez saisir votre nom complet.",signupSuccess:"Inscription effectuée. Vérifiez votre e-mail pour confirmer votre compte.",loginSuccess:"Connexion réussie.",genericError:"Une erreur est survenue. Vérifiez les informations et réessayez.",searchEmpty:"La recherche n'est pas encore activée."
+      needConfig:"Supabase n'est pas encore configuré.",nameRequired:"Veuillez saisir votre nom complet.",signupSuccess:"Inscription effectuée. Vérifiez votre e-mail pour confirmer votre compte.",loginSuccess:"Connexion réussie.",genericError:"Une erreur est survenue. Vérifiez les informations et réessayez.",searchEmpty:"La recherche n'est pas encore activée.",
+      connectedStatus:"Compte connecté",accountInfo:"Vous êtes connecté à Marché Facile. Vous pourrez utiliser ce compte pour vos activités sur la marketplace.",logout:"Se déconnecter",logoutSuccess:"Vous êtes déconnecté.",logoutError:"La déconnexion a échoué. Veuillez réessayer.",userFallback:"Utilisateur"
     },
     en:{
       topline:"Online marketplace in Haiti • Prices in gourdes (HTG)",search:"Search for a product...",account:"My account",
@@ -162,7 +192,8 @@ Marché Facile — index.html
       products:"Products",productsSub:"Products listed by sellers",emptyTitle:"The marketplace is getting ready",emptyText:"Products will appear here when sellers start listing them.",
       f1title:"Easy shopping",f1text:"Find products and place an order in a few steps.",f2title:"Open your store",f2text:"Sell your products and manage customer orders.",f3title:"Seller-managed delivery",f3text:"Each seller sets their own delivery areas, fees, and times.",
       slogan:"Buy and sell without the hassle.",yourAccount:"Your account",login:"Log in",signup:"Sign up",fullName:"Full name",email:"Email",password:"Password",authHint:"For security, use a strong password. Check your email if Supabase asks you to confirm your account.",
-      needConfig:"Supabase is not configured yet.",nameRequired:"Please enter your full name.",signupSuccess:"Sign-up submitted. Check your email to confirm your account.",loginSuccess:"You are now signed in.",genericError:"Something went wrong. Check your details and try again.",searchEmpty:"Search is not active yet."
+      needConfig:"Supabase is not configured yet.",nameRequired:"Please enter your full name.",signupSuccess:"Sign-up submitted. Check your email to confirm your account.",loginSuccess:"You are now signed in.",genericError:"Something went wrong. Check your details and try again.",searchEmpty:"Search is not active yet.",
+      connectedStatus:"Account connected",accountInfo:"You are signed in to Marché Facile. You can use this account for your marketplace activities.",logout:"Log out",logoutSuccess:"You have been signed out.",logoutError:"We could not sign you out. Please try again.",userFallback:"User"
     }
   };
 
@@ -170,8 +201,11 @@ Marché Facile — index.html
   let mode = "login";
   const $ = id => document.getElementById(id);
   let client = null;
+  let currentUser = null;
 
-  function t(key){return translations[lang][key] || translations.ht[key] || key}
+  function t(key){
+    return (translations[lang] && translations[lang][key]) || translations.ht[key] || key;
+  }
 
   function showMessage(message, success=false){
     const box=$("authMessage");
@@ -183,10 +217,15 @@ Marché Facile — index.html
 
   function applyLanguage(){
     document.documentElement.lang=lang;
-    document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
-    document.querySelectorAll("[data-placeholder]").forEach(el=>el.placeholder=t(el.dataset.placeholder));
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+      el.textContent=t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-placeholder]").forEach(el=>{
+      el.placeholder=t(el.dataset.placeholder);
+    });
     $("language").value=lang;
-    $("submitAuth").textContent=mode==="login"?t("login"):t("signup");
+    $("submitAuth").textContent=t(mode==="login"?"login":"signup");
+    if(currentUser) updateAccountDisplay(currentUser);
   }
 
   function setMode(next){
@@ -199,9 +238,56 @@ Marché Facile — index.html
     $("authMessage").classList.remove("show");
   }
 
+  function updateAccountDisplay(user){
+    currentUser=user || null;
+
+    if(!user){
+      $("accountBtn").textContent=t("account");
+      return;
+    }
+
+    const metadata=user.user_metadata || {};
+    const fullName=metadata.full_name || metadata.name || t("userFallback");
+    const email=user.email || "";
+    const firstLetter=(fullName.trim().charAt(0) || email.charAt(0) || "M").toUpperCase();
+
+    $("accountBtn").textContent=fullName;
+    $("accountName").textContent=fullName;
+    $("accountEmail").textContent=email;
+    $("accountAvatar").textContent=firstLetter;
+  }
+
   function openAuth(next="login"){
+    $("authPanel").style.display="block";
+    $("accountPanel").style.display="none";
+    $("modalTitle").textContent=t("yourAccount");
     setMode(next);
     $("authOverlay").classList.add("show");
+  }
+
+  function openAccount(){
+    if(!currentUser){
+      openAuth("login");
+      return;
+    }
+    $("authPanel").style.display="none";
+    $("accountPanel").style.display="block";
+    $("modalTitle").textContent=t("yourAccount");
+    $("accountMessage").classList.remove("show");
+    updateAccountDisplay(currentUser);
+    $("authOverlay").classList.add("show");
+  }
+
+  async function refreshSession(){
+    if(!client) return;
+    try{
+      const {data,error}=await client.auth.getSession();
+      if(error) throw error;
+      updateAccountDisplay(data.session?.user || null);
+    }catch(error){
+      console.error("Session check error:",error);
+      updateAccountDisplay(null);
+    }
   }
 
   $("language").addEventListener("change",e=>{
@@ -210,12 +296,14 @@ Marché Facile — index.html
     applyLanguage();
   });
 
-  $("accountBtn").addEventListener("click",()=>openAuth("login"));
+  $("accountBtn").addEventListener("click",openAccount);
   $("sellerBtn").addEventListener("click",()=>openAuth("signup"));
   $("closeModal").addEventListener("click",()=>$("authOverlay").classList.remove("show"));
+
   $("authOverlay").addEventListener("click",e=>{
     if(e.target===$("authOverlay"))$("authOverlay").classList.remove("show");
   });
+
   $("loginTab").addEventListener("click",()=>setMode("login"));
   $("signupTab").addEventListener("click",()=>setMode("signup"));
   $("year").textContent=new Date().getFullYear();
@@ -228,16 +316,35 @@ Marché Facile — index.html
   // Kreye kliyan Supabase la yon sèl fwa.
   try{
     if(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("sb_publishable_")){
-      client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+      client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+        auth:{
+          persistSession:true,
+          autoRefreshToken:true,
+          detectSessionInUrl:true
+        }
+      });
     }
   }catch(error){
     console.error("Supabase initialization error:",error);
   }
 
+  if(client){
+    // Rekipere sesyon ki te deja egziste a lè paj la louvri.
+    refreshSession();
+
+    // Mete koòdone a ajou chak fwa estati koneksyon an chanje.
+    client.auth.onAuthStateChange((event,session)=>{
+      updateAccountDisplay(session?.user || null);
+
+      if(event==="SIGNED_OUT"){
+        $("authOverlay").classList.remove("show");
+      }
+    });
+  }
+
   $("authForm").addEventListener("submit",async e=>{
     e.preventDefault();
-    const box=$("authMessage");
-    box.classList.remove("show");
+    $("authMessage").classList.remove("show");
 
     if(!client){
       showMessage(t("needConfig"));
@@ -272,27 +379,59 @@ Marché Facile — index.html
           }
         });
 
-        if(!result.error){
+        if(result.error) throw result.error;
+
+        if(result.data.session && result.data.user){
+          updateAccountDisplay(result.data.user);
+          $("authOverlay").classList.remove("show");
+        }else{
           showMessage(t("signupSuccess"),true);
-          return;
         }
       }else{
         result=await client.auth.signInWithPassword({email,password});
 
-        if(!result.error){
-          showMessage(t("loginSuccess"),true);
-          return;
+        if(result.error) throw result.error;
+
+        if(result.data.user){
+          updateAccountDisplay(result.data.user);
+          $("authOverlay").classList.remove("show");
+        }else{
+          showMessage(t("genericError"));
         }
       }
 
-      showMessage(result.error?.message || t("genericError"));
-
     }catch(error){
-      console.error(error);
-      showMessage(t("genericError"));
+      console.error("Authentication error:",error);
+      showMessage(error.message || t("genericError"));
     }finally{
       $("submitAuth").disabled=false;
       $("submitAuth").textContent=t(mode==="login"?"login":"signup");
+    }
+  });
+
+  $("logoutBtn").addEventListener("click",async()=>{
+    if(!client) return;
+
+    const button=$("logoutBtn");
+    button.disabled=true;
+    button.textContent="...";
+
+    try{
+      const {error}=await client.auth.signOut();
+      if(error) throw error;
+
+      updateAccountDisplay(null);
+      $("authOverlay").classList.remove("show");
+      $("accountBtn").textContent=t("account");
+
+    }catch(error){
+      console.error("Logout error:",error);
+      const box=$("accountMessage");
+      box.textContent=t("logoutError")+" "+(error.message || "");
+      box.classList.add("show");
+    }finally{
+      button.disabled=false;
+      button.textContent=t("logout");
     }
   });
 
