@@ -1,3 +1,5 @@
+Marché Facile — index.html
+
 <!DOCTYPE html>
 <html lang="ht">
 <head>
@@ -130,10 +132,9 @@
   </div>
 
 <script>
-  // 1) Mete URL ak anon/public key pwojè Supabase marche-facile la isit la.
-  // Pa janm mete service_role key nan kòd navigatè a.
-  const SUPABASE_URL = "METE_URL_SUPABASE_ISIT";
-  const SUPABASE_ANON_KEY = "METE_ANON_PUBLIC_KEY_ISIT";
+  // Koneksyon Supabase piblik. Pa mete service_role oswa secret key isit la.
+  const SUPABASE_URL = "https://jvnqadjwasgbqazaluep.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_u5MyfoaJcvafWXeAVvzt6A_30JNRqGI";
 
   const translations = {
     ht:{
@@ -143,7 +144,7 @@
       products:"Pwodwi yo",productsSub:"Pwodwi vandè yo mete sou mache a",emptyTitle:"Mache a ap prepare",emptyText:"Pwodwi yo ap parèt isit la lè vandè yo kòmanse pibliye yo.",
       f1title:"Achte fasil",f1text:"Chèche pwodwi epi pase kòmand ou an kèk etap.",f2title:"Louvri boutik ou",f2text:"Vann pwodwi ou yo epi jere kòmand kliyan ou yo.",f3title:"Livrezon pa vandè",f3text:"Chak vandè fikse zòn, pri ak tan livrezon pa li.",
       slogan:"Achte ak vann san konplikasyon.",yourAccount:"Kont ou",login:"Konekte",signup:"Enskri",fullName:"Non konplè",email:"Imèl",password:"Modpas",authHint:"Pou sekirite, sèvi ak yon modpas solid. Si ou enskri, verifye imèl ou si Supabase mande sa.",
-      needConfig:"Koneksyon Supabase poko konfigire. N ap mete URL ak anon public key pwojè ou a anvan enskripsyon an fonksyone.",nameRequired:"Tanpri antre non konplè ou.",signupSuccess:"Enskripsyon an fèt. Verifye imèl ou pou konfime kont lan.",loginSuccess:"Ou konekte avèk siksè.",genericError:"Gen yon pwoblèm. Verifye enfòmasyon yo epi eseye ankò.",searchEmpty:"Ekri non yon pwodwi pou chèche li."
+      needConfig:"Koneksyon Supabase poko konfigire.",nameRequired:"Tanpri antre non konplè ou.",signupSuccess:"Enskripsyon an fèt. Verifye imèl ou pou konfime kont lan.",loginSuccess:"Ou konekte avèk siksè.",genericError:"Gen yon pwoblèm. Verifye enfòmasyon yo epi eseye ankò.",searchEmpty:"Fonksyon rechèch la poko aktive."
     },
     fr:{
       topline:"Marché en ligne en Haïti • Prix en gourdes (HTG)",search:"Rechercher un produit...",account:"Mon compte",
@@ -152,7 +153,7 @@
       products:"Produits",productsSub:"Les produits proposés par les vendeurs",emptyTitle:"La marketplace se prépare",emptyText:"Les produits apparaîtront ici lorsque les vendeurs commenceront à les publier.",
       f1title:"Achetez facilement",f1text:"Recherchez des produits et passez commande en quelques étapes.",f2title:"Ouvrez votre boutique",f2text:"Vendez vos produits et gérez les commandes de vos clients.",f3title:"Livraison par le vendeur",f3text:"Chaque vendeur définit ses zones, ses tarifs et ses délais de livraison.",
       slogan:"Achetez et vendez sans complication.",yourAccount:"Votre compte",login:"Connexion",signup:"Inscription",fullName:"Nom complet",email:"E-mail",password:"Mot de passe",authHint:"Pour votre sécurité, utilisez un mot de passe robuste. Vérifiez votre e-mail si Supabase le demande.",
-      needConfig:"Supabase n'est pas encore configuré. Ajoutez l'URL et la clé anon publique de votre projet avant d'activer l'inscription.",nameRequired:"Veuillez saisir votre nom complet.",signupSuccess:"Inscription effectuée. Vérifiez votre e-mail pour confirmer votre compte.",loginSuccess:"Connexion réussie.",genericError:"Une erreur est survenue. Vérifiez les informations et réessayez.",searchEmpty:"Saisissez le nom d'un produit à rechercher."
+      needConfig:"Supabase n'est pas encore configuré.",nameRequired:"Veuillez saisir votre nom complet.",signupSuccess:"Inscription effectuée. Vérifiez votre e-mail pour confirmer votre compte.",loginSuccess:"Connexion réussie.",genericError:"Une erreur est survenue. Vérifiez les informations et réessayez.",searchEmpty:"La recherche n'est pas encore activée."
     },
     en:{
       topline:"Online marketplace in Haiti • Prices in gourdes (HTG)",search:"Search for a product...",account:"My account",
@@ -161,13 +162,25 @@
       products:"Products",productsSub:"Products listed by sellers",emptyTitle:"The marketplace is getting ready",emptyText:"Products will appear here when sellers start listing them.",
       f1title:"Easy shopping",f1text:"Find products and place an order in a few steps.",f2title:"Open your store",f2text:"Sell your products and manage customer orders.",f3title:"Seller-managed delivery",f3text:"Each seller sets their own delivery areas, fees, and times.",
       slogan:"Buy and sell without the hassle.",yourAccount:"Your account",login:"Log in",signup:"Sign up",fullName:"Full name",email:"Email",password:"Password",authHint:"For security, use a strong password. Check your email if Supabase asks you to confirm your account.",
-      needConfig:"Supabase is not configured yet. Add your project's URL and anon public key before sign-up can work.",nameRequired:"Please enter your full name.",signupSuccess:"Sign-up submitted. Check your email to confirm your account.",loginSuccess:"You are now signed in.",genericError:"Something went wrong. Check your details and try again.",searchEmpty:"Enter a product name to search."
+      needConfig:"Supabase is not configured yet.",nameRequired:"Please enter your full name.",signupSuccess:"Sign-up submitted. Check your email to confirm your account.",loginSuccess:"You are now signed in.",genericError:"Something went wrong. Check your details and try again.",searchEmpty:"Search is not active yet."
     }
   };
+
   let lang = localStorage.getItem("mf_lang") || "ht";
   let mode = "login";
   const $ = id => document.getElementById(id);
+  let client = null;
+
   function t(key){return translations[lang][key] || translations.ht[key] || key}
+
+  function showMessage(message, success=false){
+    const box=$("authMessage");
+    box.textContent=message;
+    box.style.background=success?"#e8f4ee":"#fff4e4";
+    box.style.color=success?"#116149":"#704b16";
+    box.classList.add("show");
+  }
+
   function applyLanguage(){
     document.documentElement.lang=lang;
     document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
@@ -175,6 +188,7 @@
     $("language").value=lang;
     $("submitAuth").textContent=mode==="login"?t("login"):t("signup");
   }
+
   function setMode(next){
     mode=next;
     $("loginTab").classList.toggle("active",mode==="login");
@@ -184,40 +198,104 @@
     $("password").autocomplete=mode==="login"?"current-password":"new-password";
     $("authMessage").classList.remove("show");
   }
+
   function openAuth(next="login"){
-    setMode(next);$("authOverlay").classList.add("show");
+    setMode(next);
+    $("authOverlay").classList.add("show");
   }
-  $("language").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("mf_lang",lang);applyLanguage()});
+
+  $("language").addEventListener("change",e=>{
+    lang=e.target.value;
+    localStorage.setItem("mf_lang",lang);
+    applyLanguage();
+  });
+
   $("accountBtn").addEventListener("click",()=>openAuth("login"));
   $("sellerBtn").addEventListener("click",()=>openAuth("signup"));
   $("closeModal").addEventListener("click",()=>$("authOverlay").classList.remove("show"));
-  $("authOverlay").addEventListener("click",e=>{if(e.target===$("authOverlay"))$("authOverlay").classList.remove("show")});
+  $("authOverlay").addEventListener("click",e=>{
+    if(e.target===$("authOverlay"))$("authOverlay").classList.remove("show");
+  });
   $("loginTab").addEventListener("click",()=>setMode("login"));
   $("signupTab").addEventListener("click",()=>setMode("signup"));
   $("year").textContent=new Date().getFullYear();
+
   $("searchBtn").addEventListener("click",()=>alert(t("searchEmpty")));
-  $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")alert(t("searchEmpty"))});
+  $("searchInput").addEventListener("keydown",e=>{
+    if(e.key==="Enter")alert(t("searchEmpty"));
+  });
+
+  // Kreye kliyan Supabase la yon sèl fwa.
+  try{
+    if(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("sb_publishable_")){
+      client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    }
+  }catch(error){
+    console.error("Supabase initialization error:",error);
+  }
 
   $("authForm").addEventListener("submit",async e=>{
     e.preventDefault();
-    const box=$("authMessage");box.textContent="";box.classList.remove("show");
-    if(SUPABASE_URL.startsWith("METE_") || SUPABASE_ANON_KEY.startsWith("METE_")){
-      box.textContent=t("needConfig");box.classList.add("show");return;
+    const box=$("authMessage");
+    box.classList.remove("show");
+
+    if(!client){
+      showMessage(t("needConfig"));
+      return;
     }
-    const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-    const email=$("email").value.trim(), password=$("password").value;
-    let result;
-    if(mode==="signup"){
-      const fullName=$("fullName").value.trim();
-      if(!fullName){box.textContent=t("nameRequired");box.classList.add("show");return;}
-      result=await client.auth.signUp({email,password,options:{data:{full_name:fullName,preferred_language:lang}}});
-      if(!result.error){box.textContent=t("signupSuccess");box.classList.add("show");return;}
-    }else{
-      result=await client.auth.signInWithPassword({email,password});
-      if(!result.error){box.textContent=t("loginSuccess");box.classList.add("show");return;}
+
+    const email=$("email").value.trim();
+    const password=$("password").value;
+
+    $("submitAuth").disabled=true;
+    $("submitAuth").textContent="...";
+
+    try{
+      let result;
+
+      if(mode==="signup"){
+        const fullName=$("fullName").value.trim();
+
+        if(!fullName){
+          showMessage(t("nameRequired"));
+          return;
+        }
+
+        result=await client.auth.signUp({
+          email,
+          password,
+          options:{
+            data:{
+              full_name:fullName,
+              preferred_language:lang
+            }
+          }
+        });
+
+        if(!result.error){
+          showMessage(t("signupSuccess"),true);
+          return;
+        }
+      }else{
+        result=await client.auth.signInWithPassword({email,password});
+
+        if(!result.error){
+          showMessage(t("loginSuccess"),true);
+          return;
+        }
+      }
+
+      showMessage(result.error?.message || t("genericError"));
+
+    }catch(error){
+      console.error(error);
+      showMessage(t("genericError"));
+    }finally{
+      $("submitAuth").disabled=false;
+      $("submitAuth").textContent=t(mode==="login"?"login":"signup");
     }
-    box.textContent=result.error?.message || t("genericError");box.classList.add("show");
   });
+
   applyLanguage();
 </script>
 </body>
