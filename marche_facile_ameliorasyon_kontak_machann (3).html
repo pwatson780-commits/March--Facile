@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073B82">
+<title>Marché Facile — Achte ak vann san konplikasyon</title>
+<meta name="description" content="Dekouvri pwodwi, konpare pri epi achte sou Marché Facile ann Ayiti.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--black:#073B82;--white:#fff;--pink:#FF7900;--pink-light:#FFF2E5;--gray:#F5F7FA;--muted:#667085;--line:#E4E9F0;--good:#198754;--navy:#073B82;--orange:#FF7900}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--black);font-family:Arial,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.topbar{background:var(--black);color:#fff;text-align:center;padding:9px 12px;font-size:12px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav{max-width:1250px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--black);font-size:21px;font-weight:900;white-space:nowrap}
+.logo{width:38px;height:38px;background:var(--pink);color:#fff;border-radius:10px;display:grid;place-items:center;font-weight:900}
+.search{flex:1;display:flex;min-width:100px;background:var(--gray);border:1px solid var(--line);border-radius:8px;overflow:hidden}.search input{width:100%;min-width:0;padding:12px;border:0;background:transparent;outline:none}.search button{border:0;background:var(--pink);color:white;padding:0 20px;font-size:20px}.search:focus-within{border-color:#FF7900;box-shadow:0 0 0 3px #FF790022}
+.nav-actions{display:flex;align-items:center;gap:7px}.btn{border:1px solid var(--line);background:white;color:var(--black);padding:10px 13px;border-radius:7px;font-weight:700}.btn-pink{background:var(--pink);color:white;border-color:var(--pink)}.btn-pink:hover{background:#E96B00;border-color:#E96B00}.btn-black{background:var(--black);color:white;border-color:var(--black)}.lang{border:1px solid var(--line);background:white;padding:9px;border-radius:7px}
+main{max-width:1250px;margin:auto;padding:20px}.market-highlights{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0 4px}.market-highlights span{background:#F2F6FC;border:1px solid #E1EAF5;color:#174777;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700}.hero{min-height:270px;border-radius:12px;overflow:hidden;background:linear-gradient(112deg,#062D63 0%,#073B82 58%,#1763A8 100%);position:relative;color:white;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:35px 42px}.hero small{color:#FFD2A8;font-weight:bold;letter-spacing:1.5px}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:13px 0;max-width:620px}.hero p{color:#eee;line-height:1.6;max-width:500px}.hero .btn{margin-top:10px;background:#FF7900;color:#fff;border-color:#FF7900;padding:13px 19px}.hero .btn:hover{background:#E96B00}.hero-art{text-align:center;font-size:110px;filter:drop-shadow(0 14px 18px #001b3d66)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 13px}.section-head h2{font-size:21px;margin:0}.section-head p{font-size:13px;color:var(--muted);margin:5px 0 0}.categories{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:9px}.category{border:1px solid var(--line);border-radius:9px;background:white;text-align:center;padding:13px 5px;transition:.18s}.category:hover,.category.active{border-color:var(--pink);background:var(--pink-light);transform:translateY(-2px)}.category .emoji{display:block;font-size:26px;margin-bottom:7px}.category span:last-child{font-size:11px;font-weight:bold;line-height:1.3}
+.promo{margin:24px 0;background:linear-gradient(100deg,#FFF2E5,#FFF9F2);border:1px solid #FFE0C2;border-radius:10px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.promo strong{color:#A94D00;font-size:17px}.promo span{font-size:13px;color:#6f5360}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.product-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white;min-width:0;transition:transform .18s,box-shadow .18s}.product-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #073B8212}.product-photo{height:190px;background:linear-gradient(135deg,#F4F7FB,#EAF0F7);display:grid;place-items:center;color:#aaa;font-size:38px;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover}.product-info{padding:11px}.product-name{font-size:13px;font-weight:bold;line-height:1.4;min-height:36px}.product-store{font-size:11px;color:var(--muted);margin:6px 0}.product-price{font-size:18px;font-weight:900;margin-top:8px;color:#073B82}.stock{font-size:11px;color:var(--muted);margin-top:5px}.empty{grid-column:1/-1;padding:30px 15px;text-align:center;border:1px dashed #ccc;border-radius:9px;color:var(--muted)}.empty strong{display:block;color:var(--black);margin-bottom:6px}
+.store-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.store-tools input,.store-tools select{border:1px solid var(--line);border-radius:7px;padding:10px;min-width:0}.store-tools input{flex:1;min-width:140px}.store-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.store-card{border:1px solid var(--line);border-radius:9px;padding:14px;background:#fff}.store-card strong{display:block;margin-bottom:6px}.store-card p{font-size:12px;color:var(--muted);margin:5px 0;line-height:1.4}.store-distance{color:#C65B00;font-weight:bold;font-size:12px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:28px 0}.feature{border:1px solid var(--line);border-radius:9px;padding:18px}.feature .ico{font-size:24px}.feature b{display:block;margin:8px 0}.feature p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+footer{margin-top:38px;background:var(--black);color:#eee;padding:28px 20px}.foot{max-width:1250px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:50;align-items:center;justify-content:center;padding:15px}.overlay.show{display:flex}.modal{width:min(100%,440px);max-height:90vh;overflow:auto;background:white;border-radius:12px;padding:22px}.modal-head{display:flex;align-items:center;justify-content:space-between}.modal-head h2{margin:0;font-size:20px}.close{border:0;background:var(--gray);border-radius:6px;padding:8px 11px}.tabs{display:flex;background:var(--gray);padding:4px;border-radius:7px;margin:17px 0}.tabs button{flex:1;border:0;padding:9px;background:transparent;border-radius:5px;font-weight:bold;color:var(--muted)}.tabs button.active{background:white;color:var(--pink)}label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}.field{width:100%;border:1px solid #ddd;border-radius:7px;padding:12px;outline-color:var(--pink)}.wide{width:100%;margin-top:15px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.message{display:none;padding:10px;border-radius:7px;background:var(--pink-light);color:#8d2948;font-size:13px;margin-top:12px}.message.show{display:block}.account-box{display:none;margin-top:14px;border:1px solid var(--line);padding:14px;border-radius:8px}.account-box.show{display:block}.account-avatar{width:45px;height:45px;border-radius:50%;background:var(--pink-light);color:#C65B00;display:grid;place-items:center;font-weight:bold;font-size:19px}.admin-panel{display:none;margin:28px 0;border:1px solid var(--line);border-radius:10px;padding:18px}.admin-header{display:flex;justify-content:space-between;align-items:center;gap:10px}.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.admin-stat,.admin-application{border:1px solid var(--line);border-radius:8px;padding:12px}.admin-stat span{display:block;font-size:12px;color:var(--muted)}.admin-stat strong{font-size:22px}.admin-application{margin:9px 0;font-size:13px}.admin-application p{margin:5px 0}.admin-status{font-size:13px;color:var(--muted)}
+
+/* Espas vandè ak abònman */
+.seller-dashboard{width:min(100%,720px);max-height:92vh;overflow-y:auto}.product-contact{display:grid;grid-template-columns:1fr;gap:7px;margin-top:11px}.product-contact a,.product-contact button{display:block;text-align:center;text-decoration:none;border:0;border-radius:7px;padding:10px 8px;font-size:12px;font-weight:800}.product-contact-wa{background:#E8F7EE;color:#126B37}.product-contact-app{background:#FFF2E5;color:#8A4700}.seller-card{border:1px solid var(--line);border-radius:9px;padding:13px;margin:12px 0;background:#fff}.seller-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.seller-card strong{color:var(--navy)}.seller-status{display:inline-block;padding:6px 10px;border-radius:999px;background:#FFF2E5;color:#9A4B00;font-size:12px;font-weight:800}.seller-form{display:grid;gap:8px}.seller-form label{margin:5px 0 3px}.seller-form input,.seller-form select{width:100%;border:1px solid var(--line);border-radius:7px;padding:11px;background:#fff}.seller-history{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding:9px 0}.seller-note{font-size:12px;color:var(--muted);line-height:1.5}@media(max-width:520px){.seller-grid{grid-template-columns:1fr}}
+/* Jesyon pwodwi machann yo */
+.product-manager{border:1px solid #DCE6F2;border-radius:10px;padding:14px;margin:12px 0;background:#F8FBFF}
+.product-manager h3{margin:0 0 7px;color:#073B82;font-size:17px}
+.product-manager-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.product-manager input,.product-manager select,.product-manager textarea{width:100%;border:1px solid #D9E2EC;border-radius:7px;padding:10px;background:white;min-width:0}
+.product-manager textarea{min-height:76px;resize:vertical}
+.product-manager .full{grid-column:1/-1}
+.managed-product{display:grid;grid-template-columns:72px 1fr;gap:10px;border:1px solid #E3EAF2;border-radius:9px;padding:10px;margin-top:9px;background:white}
+.managed-product img{width:72px;height:72px;object-fit:cover;border-radius:7px;background:#F3F5F8}
+.managed-product-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
+.managed-product-fields input,.managed-product-fields select{width:100%;min-width:0;border:1px solid #D9E2EC;border-radius:6px;padding:8px;font-size:12px}
+.managed-product-name{font-weight:800;color:#073B82;font-size:13px;margin-bottom:5px}
+.managed-product-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.managed-product-actions button{border:0;border-radius:6px;padding:7px 10px;background:#073B82;color:#fff;font-size:11px;font-weight:700}
+.managed-product-actions button.pause{background:#FFF0DF;color:#9A4B00}
+@media(max-width:520px){.product-manager-grid{grid-template-columns:1fr}.product-manager .full{grid-column:auto}.managed-product{grid-template-columns:58px 1fr}.managed-product img{width:58px;height:58px}.managed-product-fields{grid-template-columns:1fr 1fr}}
+/* Messagerie privee kliyan-machann */
+.chat-launch{margin-top:9px;width:100%;border:0;border-radius:8px;padding:9px;background:#073B82;color:#fff;font-weight:700}
+.chat-modal{width:min(100%,560px);height:min(82vh,680px);display:flex;flex-direction:column}
+.chat-layout{display:grid;grid-template-columns:175px 1fr;gap:12px;min-height:0;flex:1;margin-top:12px}
+.chat-list{overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px}
+.chat-thread-btn{display:block;width:100%;text-align:left;border:0;border-radius:7px;padding:10px;background:#fff;color:#17324F;margin-bottom:5px;font-size:12px}
+.chat-thread-btn.active,.chat-thread-btn:hover{background:#FFF2E5}
+.chat-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.chat-messages{flex:1;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:10px;background:#FAFBFD;min-height:180px}
+.chat-bubble{max-width:88%;padding:9px 11px;border-radius:12px;margin:7px 0;background:#EAF0F7;font-size:13px;overflow-wrap:anywhere}
+.chat-bubble.mine{margin-left:auto;background:#FFF0DF}
+.chat-time{display:block;font-size:10px;color:#667085;margin-top:4px}
+.chat-compose{display:flex;gap:7px;margin-top:8px}.chat-compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:11px}
+.chat-compose button{border:0;border-radius:8px;padding:0 14px;background:#FF7900;color:#fff;font-weight:700}
+.chat-status{font-size:12px;color:#667085;margin:7px 0;min-height:18px}
+@media(max-width:520px){.chat-modal{height:88vh;padding:14px}.chat-layout{grid-template-columns:112px 1fr;gap:7px}.chat-thread-btn{padding:8px;font-size:11px}}
+@media(max-width:900px){.categories{grid-template-columns:repeat(5,1fr)}.products{grid-template-columns:repeat(3,1fr)}.store-list{grid-template-columns:repeat(2,1fr)}.hero{padding:28px}}
+@media(max-width:620px){.market-highlights{gap:6px}.market-highlights span{font-size:10px;padding:7px 9px}.nav{padding:10px 12px;gap:8px;flex-wrap:wrap}.brand{font-size:18px}.logo{width:33px;height:33px}.search{order:3;flex-basis:100%}.nav-actions{margin-left:auto}.nav-actions .btn{padding:8px;font-size:12px}.lang{padding:8px 4px;font-size:12px}main{padding:13px}.hero{grid-template-columns:1fr;padding:24px 19px;min-height:250px}.hero-art{display:none}.categories{grid-template-columns:repeat(3,1fr);gap:7px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-photo{height:145px}.features{grid-template-columns:1fr}.promo{align-items:flex-start;flex-direction:column}.store-list{grid-template-columns:1fr}.admin-stats{grid-template-columns:repeat(2,1fr)}.section-head h2{font-size:19px}}
+
+/* Nouvo konsepsyon katalòg: enspire pa referans itilizatè a, ak idantite Marché Facile. */
+:root{--black:#073B82;--pink:#FF7900;--pink-light:#FFF2E5;--navy:#073B82;--orange:#FF7900;--gray:#F8F5F0;--line:#E9E0D6}
+body{background:#FFF9F2;color:#17324F}
+.topbar{background:#052B60;padding:10px 14px;letter-spacing:.2px}
+header{background:#FFF9F2;border-bottom:1px solid #E8DCCF}
+.brand{color:#073B82}.logo{background:#FF7900;border-radius:50%;box-shadow:0 3px 8px #073B8222}
+.search{background:#fff;border-color:#E8DCCF;border-radius:999px}.search input{padding:13px 17px}.search button{border-radius:0 999px 999px 0;min-width:54px}
+.btn{border-radius:999px}.btn-pink{background:#FF7900;border-color:#FF7900}.btn-black{background:#073B82;border-color:#073B82}
+main{max-width:1320px;padding:22px 24px}
+.hero{background:linear-gradient(115deg,#052B60,#073B82 68%,#1764A5);border-radius:18px;min-height:285px;padding:42px 48px;box-shadow:0 12px 28px #073B821c}
+.hero small{color:#FFC48D}.hero h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-1px}.hero .btn{border-radius:7px}
+.market-highlights span{background:#fff;border-color:#E8DCCF;color:#16416C}
+.promo{border-radius:12px;background:#FFF0DF;border-color:#F4D8B9;padding:20px 24px;margin:22px 0}
+.promo strong{color:#073B82}.promo .btn{border-radius:7px}
+.catalog-layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+.catalog-sidebar{background:#fff;border:1px solid #E9E0D6;border-radius:12px;padding:15px;position:sticky;top:95px}
+.catalog-sidebar .section-head{margin:3px 0 12px}.catalog-sidebar .section-head h2{font-family:Georgia,serif;font-size:20px;color:#073B82}.catalog-sidebar .section-head p{font-size:11px}
+.categories{display:flex;flex-direction:column;gap:6px}
+.category{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border:1px solid transparent;border-radius:7px;background:#fff;color:#26445F}
+.category .emoji{font-size:18px;margin:0;width:25px;text-align:center}.category span:last-child{font-size:12px;font-weight:700}
+.category:hover,.category.active{background:#FFF1E3;border-color:#FF7900;transform:none;color:#073B82}
+.clear-category{width:100%;margin-top:12px;font-size:11px;padding:9px 7px;color:#073B82;border-color:#D8E1EA}
+.catalog-results{min-width:0}.catalog-results .section-head{margin:3px 0 14px}.catalog-results .section-head h2{font-family:Georgia,serif;font-size:25px;color:#073B82}.result-note{font-size:11px;color:#8A7968}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.product-card{border-color:#E9E0D6;border-radius:11px;background:#fff;box-shadow:0 3px 10px #47351c08}.product-card:hover{box-shadow:0 10px 22px #073B8218}
+.product-photo{height:205px;background:#F5EBDD;color:#B5A28E}.product-info{padding:13px}.product-name{color:#183B5C;font-size:13px}.product-store{color:#897B6D}.product-price{color:#073B82;font-size:18px}.stock{color:#6C8A73}
+.store-card{border-color:#E9E0D6;border-radius:11px}.features{gap:15px}.feature{border-color:#E9E0D6;border-radius:11px;background:#fff}
+footer{background:#052B60;margin-top:45px;padding:34px 22px}
+@media(max-width:900px){.catalog-layout{grid-template-columns:190px minmax(0,1fr);gap:14px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-photo{height:175px}}
+@media(max-width:620px){main{padding:12px}.hero{padding:24px 19px;min-height:230px;border-radius:12px}.hero h1{font-size:34px}.catalog-layout{display:block}.catalog-sidebar{position:static;padding:12px;margin-bottom:17px}.catalog-sidebar .section-head{margin:0 0 9px}.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.category{padding:8px 6px;gap:5px}.category .emoji{font-size:16px;width:20px}.category span:last-child{font-size:10px}.clear-category{margin-top:9px}.catalog-results .section-head h2{font-size:22px}.result-note{display:none}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-photo{height:145px}.product-info{padding:10px}.product-price{font-size:16px}.promo{padding:15px}.promo strong{font-size:15px}}
+
+
+.camera-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.camera-actions button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}.camera-take{background:#073B82;color:#fff}.camera-gallery{background:#fff0e5;color:#9a4300;border:1px solid #ffd2ad!important}.camera-preview{width:100%;max-height:60vh;background:#111;border-radius:12px;object-fit:contain}.camera-dialog{position:fixed;inset:0;background:#000d;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}.camera-dialog.open{display:flex}.camera-card{background:#fff;width:min(100%,480px);padding:16px;border-radius:16px}.camera-card h3{color:#073B82;margin:0 0 12px}.camera-card .camera-actions{margin-bottom:0}
+ .kyc-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.kyc-photo{min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px}.kyc-photo span{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.kyc-photo img{display:block;width:100%;height:150px;object-fit:contain;background:#f5f5f5;border-radius:5px}.admin-decision{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.admin-decision button{flex:1;min-width:145px}.admin-decision button:disabled{opacity:.55;cursor:wait}@media(max-width:620px){.kyc-gallery{grid-template-columns:1fr 1fr}.kyc-photo img{height:125px}}
+
+/* Paj administrasyon apa */
+.admin-page{display:none;min-height:100vh;background:#F3F6FA;color:#142B49}.admin-page.active{display:block}body.admin-mode>header,body.admin-mode>main,body.admin-mode>footer{display:none!important}body.admin-mode{background:#F3F6FA}.admin-top{height:66px;background:#073B82;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px}.admin-brand{font-weight:900;color:#fff;text-decoration:none;font-size:20px}.admin-brand span{font-size:15px;margin-left:8px}.admin-private{font-size:10px;letter-spacing:1px;margin-right:14px;color:#FFD6B2}.admin-layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 66px)}.admin-sidebar{background:#fff;border-right:1px solid #E1E7EF;padding:20px 13px;display:flex;flex-direction:column;gap:5px}.admin-side-title{font-size:11px;font-weight:900;letter-spacing:1px;color:#8290A3;padding:8px 11px 14px}.admin-nav{border:0;background:transparent;color:#36506F;text-align:left;padding:12px;border-radius:8px;font-weight:700;display:flex;gap:12px;align-items:center}.admin-nav:hover,.admin-nav.active{background:#EAF2FC;color:#073B82}.admin-nav span{font-size:13px}.admin-logout{margin-top:auto;color:#B42318}.admin-main{padding:28px;max-width:1500px;width:100%;margin:0 auto}.admin-page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.admin-page-heading small{font-size:10px;letter-spacing:1.4px;color:#D66B00;font-weight:900}.admin-page-heading h1{font-size:27px;margin:5px 0;color:#073B82}.admin-page-heading p{font-size:13px;color:#667085;margin:0}.admin-box{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px;margin:15px 0}.admin-box h2{font-size:17px;margin:0 0 14px;color:#073B82}.admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-stat{background:#fff;border-color:#E2E8F0;padding:17px}.admin-stat strong{display:block;color:#073B82;margin-top:7px}.admin-warning{background:#FFF4E8;border:1px solid #FFD7B0;color:#8A4300;border-radius:9px;padding:13px;font-size:13px;line-height:1.5}.receiver-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.receiver-form label{margin-top:13px}.receiver-toggle{display:flex;align-items:center;gap:9px}.receiver-toggle input{width:18px;height:18px;accent-color:#FF7900}.receiver-form .field{margin-top:2px}.receiver-status{min-height:18px}.admin-application{background:#fff}.admin-application h4{color:#073B82}.admin-view[hidden]{display:none!important}
+@media(max-width:760px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}.admin-side-title{grid-column:1/-1}.admin-logout{margin-top:0}.admin-main{padding:17px}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.receiver-grid{grid-template-columns:1fr}.admin-top{padding:0 12px}.admin-private{display:none}.admin-page-heading{align-items:flex-start;flex-direction:column}}
+
+</style>
+</head>
+<body>
+<div class="topbar" id="topMessage">Byenveni sou Marché Facile — Achte ak vann san konplikasyon.</div>
+<header><div class="nav">
+<a class="brand" href="#"><span class="logo">MF</span><span>Marché Facile</span></a>
+<form class="search" id="searchForm"><input id="searchInput" placeholder="Chèche yon pwodwi..." aria-label="Chèche pwodwi"><button type="submit">⌕</button></form>
+<div class="nav-actions"><select class="lang" id="language" aria-label="Language"><option value="ht">Kreyòl</option><option value="fr">Français</option><option value="en">English</option></select><button class="btn" id="accountBtn">Kont mwen</button><button class="btn btn-pink" id="adminBtn" style="display:none">Administrasyon</button></div>
+</div></header>
+<main>
+<section class="hero"><div><small id="heroSmall">BYENVENI SOU MARCHÉ FACILE</small><h1 id="heroTitle">Tout sa w bezwen, yon sèl kote.</h1><p id="heroText">Eksplore boutik lokal yo, dekouvri bon pwodwi ak pri an goud, epi jwenn sa w bezwen san tèt chaje.</p><button class="btn" id="shopNow">Dekouvri pwodwi yo</button></div><div class="hero-art">🛍️</div></section>
+<div class="market-highlights" aria-label="Avantaj Marché Facile"><span>🇭🇹 Mache lokal ann Ayiti</span><span>🛍️ Plizyè kategori pwodwi</span><span>🏪 Boutik ak machann lokal</span></div>
+<section class="promo"><div><strong id="promoTitle">Dekouvri bon okazyon yo!</strong><br><span id="promoText">Plizyè kalite pwodwi ap tann ou sou Marché Facile.</span></div><button class="btn btn-pink" id="promoButton">Gade pwodwi yo</button></section>
+<div class="catalog-layout">
+<aside class="catalog-sidebar"><div class="section-head"><div><h2 id="categoryTitle">Achte pa kategori</h2><p id="categorySub">Jwenn sa w ap chèche a pi fasil.</p></div></div>
+<section class="categories" id="categories">
+<button class="category" data-category="food"><span class="emoji">🥑</span><span>Manje ak bwason</span></button><button class="category" data-category="beauty"><span class="emoji">💄</span><span>Bote ak kosmetik</span></button><button class="category" data-category="clothing"><span class="emoji">👕</span><span>Rad</span></button><button class="category" data-category="automotive"><span class="emoji">🚗</span><span>Machin ak pyès</span></button><button class="category" data-category="shoes"><span class="emoji">👟</span><span>Soulye</span></button><button class="category" data-category="sports"><span class="emoji">⚽</span><span>Espò ak lwazi</span></button><button class="category" data-category="home"><span class="emoji">🛋️</span><span>Kay ak mèb</span></button><button class="category" data-category="electronics"><span class="emoji">📱</span><span>Telefòn ak elektwonik</span></button><button class="category" data-category="other"><span class="emoji">🛍️</span><span>Lòt pwodwi</span></button>
+</section><button class="btn clear-category" id="clearCategory">Montre tout pwodwi yo</button></aside>
+<div class="catalog-results"><div class="section-head" id="productSection"><div><h2 id="productTitle">Pwodwi disponib</h2><p id="productSub">Dekouvri sa boutik yo ap ofri.</p></div><span class="result-note">Marché Facile · Ayiti</span></div>
+<section class="products" id="products"><div class="empty"><strong>Ap chaje pwodwi yo...</strong>Tanpri tann yon ti moman.</div></section></div>
+</div>
+<div class="section-head" id="nearbySection"><div><h2 id="nearbyTitle">Boutik ki toupre ou</h2><p id="nearbySub">Dekouvri boutik lokal ki ka sèvi zòn ou.</p></div></div>
+<div class="store-tools"><button class="btn btn-pink" id="locateBtn">📍 Jwenn boutik toupre mwen</button><select id="departmentFilter" aria-label="Depatman"><option value="">Tout depatman</option><option>Artibonite</option><option>Centre</option><option>Grand'Anse</option><option>Nippes</option><option>Nord</option><option>Nord-Est</option><option>Nord-Ouest</option><option>Ouest</option><option>Sud</option><option>Sud-Est</option></select><input id="communeFilter" placeholder="Ekri komin oswa zòn..."><button class="btn" id="filterStoresBtn">Chèche</button></div>
+<p class="hint" id="locationStatus">Ou ka chwazi depatman oswa ekri komin ou si ou pa vle pataje pozisyon GPS ou.</p><section class="store-list" id="storeList"><div class="empty">Ap chaje boutik yo...</div></section>
+<section class="features"><div class="feature"><span class="ico">🛍️</span><b id="feature1Title">Plizyè pwodwi</b><p id="feature1Text">Dekouvri diferan kalite pwodwi nan plizyè kategori.</p></div><div class="feature"><span class="ico">🏪</span><b id="feature2Title">Boutik lokal</b><p id="feature2Text">Dekouvri machann ak boutik k ap sèvi kliyan ann Ayiti.</p></div><div class="feature"><span class="ico">📦</span><b id="feature3Title">Livrezon pa vandè</b><p id="feature3Text">Chak vandè fikse zòn, pri ak tan livrezon pa li.</p></div></section>
+<div style="text-align:center;margin:28px 0"><button class="btn btn-black" id="sellerBtn">Kòmanse vann</button></div>
+
+</main>
+<footer><div class="foot"><div><strong>Marché Facile</strong><br>Achte ak vann san konplikasyon.</div><div>© <span id="year"></span> Marché Facile — Ayiti</div></div></footer>
+<section id="adminPage" class="admin-page" aria-label="Espas prive administratè">
+ <header class="admin-top"><a class="admin-brand" href="#">MF <span>Marché Facile</span></a><div><span class="admin-private">ESPAS PRIVE · ADMINISTRATÈ</span><button class="btn" id="adminBackHome">Retounen sou sit la</button></div></header>
+ <div class="admin-layout">
+  <aside class="admin-sidebar"><div class="admin-side-title">ADMINISTRATION</div>
+   <button class="admin-nav active" data-admin-tab="overview">▦ <span>Tablodbò</span></button>
+   <button class="admin-nav" data-admin-tab="sellers">♙ <span>Machann ak boutik</span></button>
+   <button class="admin-nav" data-admin-tab="payments">▣ <span>Peman ak abònman</span></button>
+   <button class="admin-nav" data-admin-tab="receivers">◉ <span>Kont peman ofisyèl</span></button>
+   <button class="admin-nav" data-admin-tab="customers">♧ <span>Kliyan</span></button>
+   <button class="admin-nav" data-admin-tab="products">▤ <span>Pwodwi ak kategori</span></button>
+   <button class="admin-nav" data-admin-tab="orders">▣ <span>Kòmann</span></button>
+   <button class="admin-nav" data-admin-tab="reports">▥ <span>Rapò</span></button>
+   <button class="admin-nav" data-admin-tab="settings">⚙ <span>Paramèt</span></button>
+   <button class="admin-nav admin-logout" id="adminLogout">↪ <span>Dekonekte</span></button>
+  </aside>
+  <main class="admin-main">
+   <div class="admin-view" data-admin-view="overview"><div class="admin-page-heading"><div><small>ESPACE DE GESTION</small><h1>Tablodbò administratè</h1><p>Men yon rezime aktivite Marché Facile.</p></div><button class="btn btn-pink" id="adminReload">Rafrechi done yo</button></div><p class="admin-status" id="adminStatus">Ap verifye aksè administratè...</p><div class="admin-stats" id="adminStats"></div><div class="admin-box"><h2>Demann machann</h2><p>Verifye aplikasyon yo ak dokiman yo nan seksyon Machann ak boutik.</p><button type="button" class="btn btn-pink" data-admin-tab="sellers">Ale nan demann machann yo</button></div></div>
+   <div class="admin-view" data-admin-view="sellers" hidden><div class="admin-page-heading"><div><small>JESYON BOUTIK</small><h1>Machann ak boutik</h1><p>Verifye aplikasyon machann yo ak dokiman idantite yo.</p></div><button class="btn btn-pink" id="adminReloadSellers">Rafrechi</button></div><div class="admin-box"><h2>Aplikasyon machann yo</h2><div id="adminSellerList" aria-live="polite">Ap chaje demann yo...</div></div></div>
+   <div class="admin-view" data-admin-view="payments" hidden><div class="admin-page-heading"><div><small>JESYON FINANS</small><h1>Peman ak abònman</h1><p>Verifye peman abònman machann yo.</p></div></div><div class="admin-box"><h2>Règ abònman</h2><p>Plan: 500 HTG pou 1 mwa; 1 250 HTG pou 3 mwa; 2 500 HTG pou 6 mwa; 5 000 HTG pou 1 ane. Pa gen komisyon sou lavant yo.</p><p>Verifikasyon ak apwobasyon peman fèt atravè fonksyon administratè ki deja an plas.</p></div><div class="admin-box"><h2>Kont ofisyèl pou resevwa peman</h2><p>Jere nimewo MonCash ak NatCash yo nan seksyon Kont peman ofisyèl.</p></div><div class="admin-box"><h2>Peman pou verifye</h2><button type="button" class="btn btn-pink" id="reloadSubPayments">Rafrechi peman yo</button><div id="adminSubPayments" aria-live="polite"></div></div></div>
+   <div class="admin-view" data-admin-view="receivers" hidden><div class="admin-page-heading"><div><small>KONFIGIRASYON PEMAN</small><h1>Kont peman ofisyèl</h1><p>Nimewo sa yo ap parèt pou machann yo lè metòd la aktive.</p></div></div><div class="admin-warning">Pa mete nimewo pèsonèl ou. Antre sèlman nimewo ofisyèl Marché Facile yo lè kont konpayi yo pare.</div><div class="receiver-grid">
+    <form class="admin-box receiver-form" data-receiver-form="moncash"><h2>MonCash</h2><label>Nimewo kont MonCash</label><input class="field" name="phone" type="tel" placeholder="Antre nimewo ofisyèl la" maxlength="30"><label>Non sou kont lan</label><input class="field" name="name" type="text" placeholder="Marché Facile" maxlength="120"><label class="receiver-toggle"><input name="active" type="checkbox"> Aktive MonCash</label><button class="btn btn-pink wide" type="submit">Sove kont MonCash</button><p class="receiver-status hint" aria-live="polite"></p></form>
+    <form class="admin-box receiver-form" data-receiver-form="natcash"><h2>NatCash</h2><label>Nimewo kont NatCash</label><input class="field" name="phone" type="tel" placeholder="Antre nimewo ofisyèl la" maxlength="30"><label>Non sou kont lan</label><input class="field" name="name" type="text" placeholder="Marché Facile" maxlength="120"><label class="receiver-toggle"><input name="active" type="checkbox"> Aktive NatCash</label><button class="btn btn-pink wide" type="submit">Sove kont NatCash</button><p class="receiver-status hint" aria-live="polite"></p></form>
+   </div><p class="admin-status" id="receiverLoadStatus"></p></div>
+   <div class="admin-view" data-admin-view="customers" hidden><div class="admin-page-heading"><div><small>JESYON KLIYAN</small><h1>Kliyan</h1><p>Rezime kantite kliyan ki anrejistre a disponib nan tablodbò a.</p></div></div><div class="admin-box">Lis ak zouti jesyon kliyan yo poko konekte. Seksyon sa a rete apa pou nou ajoute fonksyon yo san afekte lòt paj yo.</div></div>
+   <div class="admin-view" data-admin-view="products" hidden><div class="admin-page-heading"><div><small>KATALÒG</small><h1>Pwodwi ak kategori</h1></div></div><div class="admin-box">Jesyon pwodwi ak kategori administratè a poko konekte.</div></div>
+   <div class="admin-view" data-admin-view="orders" hidden><div class="admin-page-heading"><div><small>OPERASYON</small><h1>Kòmann</h1></div></div><div class="admin-box">Lis kòmann administratè a poko konekte.</div></div>
+   <div class="admin-view" data-admin-view="reports" hidden><div class="admin-page-heading"><div><small>ANALIZ</small><h1>Rapò</h1></div></div><div class="admin-box">Rapò finansye ak estatistik detaye yo poko konekte.</div></div>
+   <div class="admin-view" data-admin-view="settings" hidden><div class="admin-page-heading"><div><small>KONFIGIRASYON</small><h1>Paramèt</h1></div></div><div class="admin-box">Kont peman ofisyèl yo jere nan seksyon pa yo. Lòt paramèt ap ajoute pita.</div></div>
+  </main>
+ </div>
+</section>
+<div class="overlay" id="authOverlay"><div class="modal"><div class="modal-head"><h2 id="authTitle">Kont mwen</h2><button class="close" id="closeAuth">✕</button></div><div id="authForms"><div class="tabs"><button id="loginTab" class="active">Konekte</button><button id="signupTab">Enskri</button></div><form id="authForm"><div id="nameField" style="display:none"><label for="fullName" id="nameLabel">Non konplè</label><input class="field" id="fullName" autocomplete="name" placeholder="Non ak siyati"></div><label for="email" id="emailLabel">Imèl</label><input class="field" id="email" type="email" autocomplete="email" required placeholder="egzanp@email.com"><label for="password" id="passwordLabel">Modpas</label><input class="field" id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Omwen 8 karaktè"><button class="btn btn-pink wide" id="authSubmit" type="submit">Konekte</button></form><p class="hint" id="authHint">Konekte pou jere kont ak acha ou yo.</p></div><div class="account-box" id="accountBox"><div style="display:flex;align-items:center;gap:12px"><div class="account-avatar" id="avatar">M</div><div><strong id="accountName">Kont kliyan</strong><p id="accountEmail"></p></div></div><p id="accountInfo">Ou konekte sou Marché Facile.</p><button class="btn btn-pink wide" id="openSellerDashboard">Espas vandè / Abònman</button><button class="btn btn-black wide" id="logoutBtn">Dekonekte</button></div><div class="message" id="authMessage"></div></div></div>
+<div class="overlay" id="sellerOverlay"><div class="modal"><div class="modal-head"><h2 id="sellerTitle">Vann sou Marché Facile</h2><button class="close" id="closeSeller">✕</button></div><p id="sellerInfo">Pou aplike kòm machann, konekte sou kont ou an premye.</p><button class="btn btn-pink wide" id="sellerContinue">Kontinye</button></div></div>
+<div class="overlay" id="sellerApplicationOverlay"><div class="modal"><div class="modal-head"><h2>Demann pou vin machann</h2><button class="close" id="sellerApplicationClose">✕</button></div><p class="hint">Ranpli enfòmasyon boutik ou. Administrasyon Marché Facile ap verifye demann lan.</p><form id="sellerApplicationForm">
+<label for="applicationBusinessName">Non boutik / biznis *</label><input class="field" id="applicationBusinessName" maxlength="160" required placeholder="Egzanp: Boutique Watson">
+<label for="applicationPhone">Telefòn *</label><input class="field" id="applicationPhone" type="tel" maxlength="40" required placeholder="Nimewo telefòn ou">
+<label for="applicationAddress">Adrès boutik la *</label><input class="field" id="applicationAddress" maxlength="240" required placeholder="Ri, zòn, komin">
+<label for="applicationDepartment">Depatman</label><select class="field" id="applicationDepartment"><option value="">Chwazi depatman</option><option>Artibonite</option><option>Centre</option><option>Grand'Anse</option><option>Nippes</option><option>Nord</option><option>Nord-Est</option><option>Nord-Ouest</option><option>Ouest</option><option>Sud</option><option>Sud-Est</option></select>
+<label for="applicationDescription">Deskripsyon boutik la</label><textarea class="field" id="applicationDescription" rows="3" maxlength="1000" placeholder="Ki kalite pwodwi w ap vann?"></textarea>
+<hr style="border:0;border-top:1px solid #E4E9F0;margin:16px 0">
+<h3 style="margin:0;color:#073B82">Verifikasyon idantite obligatwa</h3><p class="hint">Pou pwoteje kliyan yo, nou mande pyès idantite ak yon selfie. Dokiman sa yo rete prive; yo pa parèt sou paj piblik boutik la.</p>
+<label for="applicationIdentityType">Kalite pyès idantite *</label><select class="field" id="applicationIdentityType" required><option value="">Chwazi kalite pyès</option><option value="CIN">Kat idantite nasyonal (CIN)</option><option value="PASSEPORT">Paspò</option><option value="PERMIS">Lisans chofè</option></select>
+<label for="applicationIdentityNumber">Nimewo pyès idantite *</label><input class="field" id="applicationIdentityNumber" maxlength="100" required autocomplete="off" placeholder="Nimewo ki sou pyès la">
+<label for="applicationIdentityFront">Foto devan pyès idantite a * (pran foto oswa chwazi nan galri)</label><input class="field" id="applicationIdentityFront" type="file" accept="image/*" capture="environment" required>
+<label for="applicationIdentityBack">Foto dèyè pyès idantite a * (pran foto oswa chwazi nan galri)</label><input class="field" id="applicationIdentityBack" type="file" accept="image/*" capture="environment" required>
+<label for="applicationSelfie">Foto vizaj ou (selfie) * (kamera devan oswa galri)</label><input class="field" id="applicationSelfie" type="file" accept="image/jpeg,image/png,image/webp" capture="user" required>
+<p class="hint">Chwazi foto ki klè, san flou. Fòma JPG, PNG oswa WEBP; chak foto dwe pi piti pase 5 MB.</p>
+<button class="btn btn-pink wide" id="sellerApplicationSubmit" type="submit">Soumèt aplikasyon ak pyès mwen</button></form><div class="message" id="sellerApplicationMessage"></div></div></div>
+<div class="overlay" id="sellerDashboardOverlay"><div class="modal seller-dashboard"><div class="modal-head"><h2>Espas vandè</h2><button class="close" id="sellerDashboardClose">✕</button></div><p class="hint">Abònman Marché Facile: chwazi dire ki bon pou ou. Pa gen komisyon sou lavant.</p><div id="sellerDashboardContent"><p class="hint">Ap chaje enfòmasyon boutik ou...</p></div><div class="message" id="sellerDashboardMessage"></div></div></div>
+<div class="camera-dialog" id="kycCameraDialog" role="dialog" aria-modal="true"><div class="camera-card"><h3 id="kycCameraTitle">Pran foto</h3><video class="camera-preview" id="kycCameraVideo" autoplay playsinline muted></video><canvas id="kycCameraCanvas" hidden></canvas><p class="hint" id="kycCameraHint">Mete pyès la devan kamera a.</p><div class="camera-actions"><button type="button" class="camera-take" id="kycCaptureBtn">📸 Pran foto</button><button type="button" class="camera-gallery" id="kycCancelCamera">Anile</button></div></div></div>
+<div class="overlay" id="chatOverlay"><div class="modal chat-modal"><div class="modal-head"><h2>Mesaj Marché Facile</h2><button class="close" id="chatClose">✕</button></div><p class="hint">Konvèsasyon prive ant kliyan ak machann.</p><div class="chat-layout"><div class="chat-list" id="chatList"><p class="hint">Ap chaje konvèsasyon yo...</p></div><div class="chat-main"><strong id="chatTitle">Chwazi yon konvèsasyon</strong><div class="chat-status" id="chatStatus"></div><div class="chat-messages" id="chatMessages"><p class="hint">Mesaj yo ap parèt isit la.</p></div><form class="chat-compose" id="chatForm"><input id="chatInput" maxlength="5000" placeholder="Ekri mesaj ou..." autocomplete="off" required><button type="submit">Voye</button></form></div></div></div></div>
+<script>
+// Kenbe URL ak kle piblik Supabase pwojè Marché Facile la.
+const SUPABASE_URL="https://jvnqadjwasgbqazaluep.supabase.co";
+const SUPABASE_KEY="sb_publishable_u5MyfoaJcvafWXeAVvzt6A_30JNRqGI";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null,isAdministrator=false,mode="login",currentLanguage=localStorage.getItem("mf_language")||"ht";
+let allProducts=[],allStores=[],categoriesBySlug={},selectedCategory=null,userCoords=null;
+let activeConversation=null,chatConversations=[],sellerStore=null;
+const translations={
+ht:{top:"Byenveni sou Marché Facile — Achte ak vann san konplikasyon.",search:"Chèche yon pwodwi...",account:"Kont mwen",heroSmall:"BYENVENI SOU MARCHÉ FACILE",heroTitle:"Tout sa w bezwen, yon sèl kote.",heroText:"Eksplore boutik lokal yo, dekouvri bon pwodwi ak pri an goud, epi jwenn sa w bezwen san tèt chaje.",shop:"Dekouvri pwodwi yo",category:"Achte pa kategori",categorySub:"Jwenn sa w ap chèche a pi fasil.",promo:"Dekouvri bon okazyon yo!",promoText:"Plizyè kalite pwodwi ap tann ou sou Marché Facile.",view:"Gade pwodwi yo",products:"Pwodwi disponib",productSub:"Dekouvri sa boutik yo ap ofri.",nearby:"Boutik ki toupre ou",nearbySub:"Dekouvri boutik lokal ki ka sèvi zòn ou.",locate:"📍 Jwenn boutik toupre mwen",department:"Tout depatman",filter:"Chèche",locationHelp:"Ou ka chwazi depatman oswa ekri komin ou si ou pa vle pataje pozisyon GPS ou.",feature1:"Plizyè pwodwi",feature1Text:"Dekouvri diferan kalite pwodwi nan plizyè kategori.",feature2:"Boutik lokal",feature2Text:"Dekouvri machann ak boutik k ap sèvi kliyan ann Ayiti.",feature3:"Livrezon pa vandè",feature3Text:"Chak vandè fikse zòn, pri ak tan livrezon pa li.",seller:"Kòmanse vann",login:"Konekte",signup:"Enskri",name:"Non konplè",email:"Imèl",password:"Modpas",loginHint:"Konekte pou jere kont ak acha ou yo.",signupHint:"Kreye yon kont kliyan pou fè acha sou Marché Facile.",loginSuccess:"Ou konekte avèk siksè.",signupSuccess:"Kont lan kreye. Tcheke imèl ou si konfimasyon nesesè.",logout:"Dekonekte",accountInfo:"Ou konekte sou Marché Facile.",sellerTitle:"Vann sou Marché Facile",sellerInfo:"Pou kòmanse vann, konekte oswa kreye kont ou an premye. Apre sa, w ap kapab soumèt demann vandè ou.",continue:"Kontinye",emptyTitle:"Pa gen pwodwi disponib pou kounye a.",emptyText:"Lè boutik yo pibliye pwodwi, y ap parèt isit la.",loading:"Ap chaje pwodwi yo...",noMatch:"Nou pa jwenn pwodwi ki koresponn ak rechèch sa a.",stock:"An stock",store:"Boutik",error:"Gen yon pwoblèm. Tanpri eseye ankò.",storesEmpty:"Pa gen boutik ki koresponn ak rechèch la.",gpsDenied:"Nou pa jwenn pozisyon ou. Ou ka chwazi depatman oswa komin manyèlman.",gpsUnsupported:"Navigatè sa a pa sipòte GPS. Chwazi depatman oswa komin manyèlman.",gpsReady:"Pozisyon ou jwenn. Boutik ki pi pre yo klase an premye.",distance:"Distans apwoksimatif",noLocation:"Chwazi yon depatman oswa ekri yon komin pou filtre boutik yo."},
+fr:{top:"Bienvenue sur Marché Facile — Achetez et vendez sans complication.",search:"Rechercher un produit...",account:"Mon compte",heroSmall:"BIENVENUE SUR MARCHÉ FACILE",heroTitle:"Tout ce qu'il vous faut, au même endroit.",heroText:"Découvrez des produits, trouvez de bons prix et faites vos achats facilement en Haïti.",shop:"Découvrir les produits",category:"Acheter par catégorie",categorySub:"Trouvez plus facilement ce que vous cherchez.",promo:"Découvrez les bonnes affaires !",promoText:"De nombreux produits vous attendent sur Marché Facile.",view:"Voir les produits",products:"Produits disponibles",productSub:"Découvrez les offres des boutiques.",nearby:"Boutiques près de vous",nearbySub:"Découvrez les commerces locaux de votre zone.",locate:"📍 Trouver les boutiques près de moi",filter:"Rechercher",locationHelp:"Choisissez un département ou saisissez votre commune si vous ne souhaitez pas partager votre position GPS.",feature1:"Un grand choix",feature1Text:"Découvrez différents produits dans plusieurs catégories.",feature2:"Boutiques locales",feature2Text:"Découvrez les commerçants et boutiques en Haïti.",feature3:"Livraison par le vendeur",feature3Text:"Chaque vendeur définit ses zones, tarifs et délais de livraison.",seller:"Commencer à vendre",login:"Connexion",signup:"Inscription",name:"Nom complet",email:"E-mail",password:"Mot de passe",loginHint:"Connectez-vous pour gérer votre compte et vos achats.",signupHint:"Créez un compte client pour acheter sur Marché Facile.",loginSuccess:"Connexion réussie.",signupSuccess:"Compte créé. Vérifiez votre e-mail si une confirmation est nécessaire.",logout:"Déconnexion",accountInfo:"Vous êtes connecté à Marché Facile.",sellerTitle:"Vendre sur Marché Facile",sellerInfo:"Pour commencer à vendre, connectez-vous ou créez d'abord votre compte. Vous pourrez ensuite soumettre une demande vendeur.",continue:"Continuer",emptyTitle:"Aucun produit disponible pour le moment.",emptyText:"Les produits publiés par les boutiques apparaîtront ici.",loading:"Chargement des produits...",noMatch:"Aucun produit ne correspond à cette recherche.",stock:"En stock",store:"Boutique",error:"Une erreur est survenue. Veuillez réessayer.",storesEmpty:"Aucune boutique ne correspond à votre recherche.",gpsDenied:"Position indisponible. Choisissez un département ou une commune manuellement.",gpsUnsupported:"Le GPS n'est pas pris en charge. Choisissez un département ou une commune.",gpsReady:"Position obtenue. Les boutiques les plus proches sont affichées en premier.",distance:"Distance approximative",noLocation:"Choisissez un département ou saisissez une commune pour filtrer."},
+en:{top:"Welcome to Marché Facile — Shop and sell without complication.",search:"Search for a product...",account:"My account",heroSmall:"WELCOME TO MARCHÉ FACILE",heroTitle:"Everything you need, all in one place.",heroText:"Discover products, find great prices and shop easily online in Haiti.",shop:"Discover products",category:"Shop by category",categorySub:"Find what you are looking for more easily.",promo:"Discover great deals!",promoText:"Many products are waiting for you on Marché Facile.",view:"View products",products:"Available products",productSub:"Discover what local shops offer.",nearby:"Stores near you",nearbySub:"Discover local stores serving your area.",locate:"📍 Find stores near me",filter:"Search",locationHelp:"Choose a department or enter your commune if you prefer not to share your GPS location.",feature1:"Product variety",feature1Text:"Discover different products across multiple categories.",feature2:"Local shops",feature2Text:"Discover merchants and shops serving customers in Haiti.",feature3:"Seller-managed delivery",feature3Text:"Each seller sets their own delivery areas, fees, and times.",seller:"Start selling",login:"Log in",signup:"Sign up",name:"Full name",email:"Email",password:"Password",loginHint:"Log in to manage your account and purchases.",signupHint:"Create a customer account to shop on Marché Facile.",loginSuccess:"You are now logged in.",signupSuccess:"Account created. Check your email if confirmation is required.",logout:"Log out",accountInfo:"You are connected to Marché Facile.",sellerTitle:"Sell on Marché Facile",sellerInfo:"To start selling, log in or create your account first. You can then submit a seller application.",continue:"Continue",emptyTitle:"No products available right now.",emptyText:"Products published by shops will appear here.",loading:"Loading products...",noMatch:"No products match your search.",stock:"In stock",store:"Store",error:"Something went wrong. Please try again.",storesEmpty:"No stores match your search.",gpsDenied:"Your location is unavailable. Choose a department or commune manually.",gpsUnsupported:"GPS is not supported. Choose a department or commune manually.",gpsReady:"Location found. The nearest stores are listed first.",distance:"Approximate distance",noLocation:"Choose a department or enter a commune to filter stores."}
+};
+function tr(k){return translations[currentLanguage]?.[k]||translations.ht[k]||k}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
+function formatPrice(v){return Number(v||0).toLocaleString("fr-FR")+" HTG"}
+function showMessage(m){$("authMessage").textContent=m;$("authMessage").classList.add("show")}
+function clearMessage(){$("authMessage").textContent="";$("authMessage").classList.remove("show")}
+function applyLanguage(){document.documentElement.lang=currentLanguage;$ ("language").value=currentLanguage;const map={topMessage:"top",searchInput:"search",accountBtn:"account",heroSmall:"heroSmall",heroTitle:"heroTitle",heroText:"heroText",shopNow:"shop",categoryTitle:"category",categorySub:"categorySub",promoTitle:"promo",promoText:"promoText",promoButton:"view",productTitle:"products",productSub:"productSub",nearbyTitle:"nearby",nearbySub:"nearbySub",locateBtn:"locate",filterStoresBtn:"filter",locationStatus:"locationHelp",feature1Title:"feature1",feature1Text:"feature1Text",feature2Title:"feature2",feature2Text:"feature2Text",feature3Title:"feature3",feature3Text:"feature3Text",sellerBtn:"seller",loginTab:"login",signupTab:"signup",nameLabel:"name",emailLabel:"email",passwordLabel:"password",logoutBtn:"logout",sellerTitle:"sellerTitle",sellerInfo:"sellerInfo",sellerContinue:"continue"};Object.entries(map).forEach(([id,k])=>{const el=$(id);if(el){if(el.tagName==="INPUT")el.placeholder=tr(k);else el.textContent=tr(k)}});$("authTitle").textContent=tr("account");$("authHint").textContent=tr(mode==="login"?"loginHint":"signupHint");$("authSubmit").textContent=tr(mode);renderProducts();renderStores()}
+function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("signupTab").classList.toggle("active",m==="signup");$("nameField").style.display=m==="signup"?"block":"none";$("fullName").required=m==="signup";$("authSubmit").textContent=tr(m);$("authHint").textContent=tr(m==="login"?"loginHint":"signupHint")}
+function openAuth(m="login"){clearMessage();$("authOverlay").classList.add("show");$("authForms").style.display=currentUser?"none":"block";$("accountBox").classList.toggle("show",!!currentUser);setMode(m)}function closeAuth(){$("authOverlay").classList.remove("show")}
+function updateAccountDisplay(user){currentUser=user||null;if(user){const n=user.user_metadata?.full_name||user.email?.split("@")[0]||tr("account");$("accountName").textContent=n;$("accountEmail").textContent=user.email||"";$("avatar").textContent=(n[0]||"M").toUpperCase();$("accountBox").classList.add("show");$("authForms").style.display="none"}else{$("accountBox").classList.remove("show");$("authForms").style.display="block"}}
+async function refreshAdminAccess(){const b=$("adminBtn");b.style.display="none";isAdministrator=false;if(!currentUser)return;try{const {data,error}=await client.rpc("is_admin");if(error)throw error;isAdministrator=data===true;b.style.display=isAdministrator?"inline-block":"none"}catch(e){console.error("Admin verification:",e)}}
+async function refreshSession(){const {data,error}=await client.auth.getSession();if(error)console.error(error);updateAccountDisplay(data.session?.user||null);await refreshAdminAccess()}
+function showAdminPage(){if(!currentUser||!isAdministrator){location.hash="";document.body.classList.remove("admin-mode");$("adminPage").classList.remove("active");return}document.body.classList.add("admin-mode");$("adminPage").classList.add("active");}
+function hideAdminPage(){document.body.classList.remove("admin-mode");$("adminPage").classList.remove("active");}
+function setAdminTab(tab){document.querySelectorAll("[data-admin-view]").forEach(v=>v.hidden=v.dataset.adminView!==tab);document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.toggle("active",b.dataset.adminTab===tab));if(tab==="receivers")loadReceiverSettings();if(tab==="payments")loadAdminSubPayments();}
+async function loadReceiverSettings(){const status=$("receiverLoadStatus");status.textContent="Ap chaje kont peman yo...";try{const {data,error}=await client.from("platform_payment_receivers").select("payment_method,receiver_phone,receiver_name,is_active");if(error)throw error;for(const method of ["moncash","natcash"]){const row=(data||[]).find(x=>x.payment_method===method);const form=document.querySelector(`[data-receiver-form="${method}"]`);if(!form)continue;form.elements.phone.value=row?.receiver_phone||"";form.elements.name.value=row?.receiver_name||"";form.elements.active.checked=!!row?.is_active;}status.textContent="Kont peman yo chaje. Metòd ki pa aktive yo pap parèt pou machann yo."}catch(e){console.error("Receiver settings:",e);status.textContent="Nou pa kapab chaje kont yo: "+(e.message||"Erè enkoni")}}
+async function saveReceiverSettings(form){if(!currentUser||!isAdministrator)return;const method=form.dataset.receiverForm;const phone=form.elements.phone.value.trim();const name=form.elements.name.value.trim();const active=form.elements.active.checked;const status=form.querySelector(".receiver-status");if(active&&(!phone||!name)){status.textContent="Antre nimewo a ak non kont lan anvan ou aktive metòd la.";return}const button=form.querySelector("button[type=submit]");button.disabled=true;status.textContent="Ap sove...";try{const {data,error}=await client.from("platform_payment_receivers").update({receiver_phone:phone||null,receiver_name:name||null,is_active:active,updated_at:new Date().toISOString()}).eq("payment_method",method).select("payment_method").maybeSingle();if(error)throw error;if(!data)throw new Error("Kont sa a pa jwenn nan bazdone a.");status.textContent="Chanjman yo sove avèk siksè."}catch(e){console.error("Save receiver:",e);status.textContent="Erè: "+(e.message||"Nou pa kapab sove") }finally{button.disabled=false}}
+
+async function loadAdminSubPayments(){
+ const box=$("adminSubPayments");if(!box||!isAdministrator)return;
+ box.textContent="Ap chaje peman yo...";
+ try{
+  const {data,error}=await client.from("seller_subscription_payments").select("id,store_id,owner_id,amount_htg,payment_method,provider_reference,payer_phone,proof_storage_path,status,submitted_at,admin_note").order("submitted_at",{ascending:false}).limit(100);
+  if(error)throw error;
+  box.replaceChildren();
+  if(!data?.length){box.textContent="Pa gen peman abònman pou kounye a.";return}
+  for(const p of data){
+   const card=document.createElement("div");card.className="seller-history";
+   const info=document.createElement("p");
+   info.textContent=`${p.payment_method} • ${p.amount_htg} HTG • ${p.status} | Referans: ${p.provider_reference||"—"} | Telefòn: ${p.payer_phone||"—"} | Boutik: ${p.store_id} | Dat: ${p.submitted_at||"—"}${p.admin_note?" | Nòt: "+p.admin_note:""}`;
+   card.append(info);
+   const msg=document.createElement("p");msg.className="hint";
+   const add=(label,fn)=>{const b=document.createElement("button");b.type="button";b.className="btn btn-pink";b.textContent=label;b.style.margin="4px";b.addEventListener("click",async()=>{b.disabled=true;try{await fn()}catch(e){msg.textContent=e.message||"Erè"}finally{b.disabled=false}});card.append(b)};
+   if(p.proof_storage_path)add("Gade prèv",async()=>{const {data,error}=await client.storage.from("seller-subscription-proofs").createSignedUrl(p.proof_storage_path,60);if(error)throw error;const a=document.createElement("a");a.href=data.signedUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Ouvri prèv (lyen prive, 60 segonn)";msg.replaceChildren(a)});
+   if(p.status==="pending"){
+    for(const [label,rpc] of [["Apwouve","admin_approve_seller_subscription_payment"],["Refize","admin_reject_seller_subscription_payment"]]){
+     add(label,async()=>{if(!isAdministrator||!currentUser)return;
+      if(!confirm(label==="Apwouve"?"Ou verifye lajan an rive sou kont ofisyèl la?":"Ou vle refize peman sa a?"))return;
+      const note=prompt("Nòt admin (opsyonèl):","");if(note===null)return;
+      const {data,error}=await client.rpc(rpc,{p_payment_id:p.id,p_admin_note:note.trim()||null});if(error)throw error;if(data!==true)throw new Error("Aksyon an pa konfime. Rafrechi epi verifye.");
+      await loadAdminSubPayments();
+     });
+    }
+   }
+   card.append(msg);box.append(card);
+  }
+ }catch(e){box.textContent="Erè: "+(e.message||"Nou pa kapab chaje peman yo.");}
+}
+$("reloadSubPayments").addEventListener("click",loadAdminSubPayments);
+async function loadAdminDashboard(tab="overview"){
+ if(!currentUser||!isAdministrator){hideAdminPage();return}
+ showAdminPage();setAdminTab(tab);$("adminStatus").textContent="Ap chaje done administratè yo...";$("adminStats").innerHTML="";$("adminSellerList").textContent="Ap chaje demann yo...";
+ try{
+  const {data,error}=await client.rpc("admin_dashboard_data");if(error)throw error;
+  const labels={customers:"Kliyan",pending_sellers:"Demann vandè an atant",stores:"Boutik",products:"Pwodwi",orders:"Kòmand",pending_payments:"Peman pou verifye"};
+  $("adminStats").innerHTML=Object.entries(labels).map(([k,l])=>`<div class="admin-stat"><span>${l}</span><strong>${Number(data?.[k]||0).toLocaleString()}</strong></div>`).join("");
+  const apps=data?.seller_applications||[];
+  const cards=await Promise.all(apps.map(async a=>{
+   const paths=[a.identity_front_path,a.identity_back_path,a.selfie_path];
+   const signed=await Promise.all(paths.map(async path=>{
+    if(!path||!String(path).startsWith(String(a.user_id)+"/"))return null;
+    const {data:result,error:signError}=await client.storage.from("seller-kyc-documents").createSignedUrl(path,300);
+    if(signError){console.warn("KYC signed URL:",signError.message);return null}return result?.signedUrl||null;
+   }));
+   const img=(url,label)=>url?`<div class="kyc-photo"><span>${label}</span><a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHTML(url)}" alt="${label}" loading="lazy"></a></div>`:`<div class="kyc-photo"><span>${label}</span><p>Foto pa disponib</p></div>`;
+   return `<article class="admin-application" data-application="${escapeHTML(a.id)}">
+    <h4>${escapeHTML(a.business_name||"Boutik san non")}</h4>
+    <p><b>Telefòn:</b> ${escapeHTML(a.phone||"Pa bay")}</p><p><b>Adrès:</b> ${escapeHTML(a.address||"Pa bay")}</p><p><b>Depatman:</b> ${escapeHTML(a.department||"Pa bay")}</p><p><b>Deskripsyon:</b> ${escapeHTML(a.description||"Pa bay")}</p>
+    <p><b>Kalite pyès:</b> ${escapeHTML(a.identity_document_type||"Pa bay")} · <b>Nimewo:</b> ${escapeHTML(a.identity_document_number||"Pa bay")}</p>
+    <div class="kyc-gallery">${img(signed[0],"Devan pyès idantite")}${img(signed[1],"Dèyè pyès idantite")}${img(signed[2],"Selfie vandè a")}</div>
+    <small>Soumèt: ${escapeHTML(a.created_at||"")}</small>
+    <div class="admin-decision"><button type="button" class="btn btn-pink" data-approve-application="${escapeHTML(a.id)}">Apwouve vandè a</button><button type="button" class="btn btn-black" data-reject-application="${escapeHTML(a.id)}">Rejte aplikasyon an</button></div>
+   </article>`;
+  }));
+  $("adminSellerList").innerHTML=cards.length?cards.join(""):"<p>Pa gen demann vandè an atant.</p>";
+  $("adminStatus").textContent="Done administratè yo chaje avèk siksè. Lyen foto KYC yo valab pandan 5 minit.";
+ }catch(e){console.error(e);$("adminStatus").textContent="Nou pa kapab chaje done yo: "+(e.message||"Erè enkoni");$("adminSellerList").textContent="Erè pandan chajman demann vandè yo."}
+}
+async function decideSellerApplication(applicationId,decision){
+ if(!currentUser||!isAdministrator)return;
+ const approve=decision==="approve";
+ const promptText=approve?"Èske ou konfime ou verifye dokiman yo epi ou vle apwouve aplikasyon sa a?":"Èske ou konfime ou vle rejte aplikasyon vandè sa a?";
+ if(!window.confirm(promptText))return;
+ const card=document.querySelector(`[data-application="${CSS.escape(applicationId)}"]`);
+ if(card)card.querySelectorAll("button").forEach(b=>b.disabled=true);
+ $("adminStatus").textContent=approve?"Apwobasyon an ap fèt...":"Rejè a ap fèt...";
+ try{
+  const functionName=approve?"admin_approve_seller_application":"admin_reject_seller_application";
+  const {data,error}=await client.rpc(functionName,{p_application_id:applicationId});if(error)throw error;
+  if(data!==true)throw new Error("Operasyon an pa konfime pa Supabase.");
+  $("adminStatus").textContent=approve?"Aplikasyon vandè a apwouve avèk siksè.":"Aplikasyon vandè a rejte avèk siksè.";
+  await loadAdminDashboard();
+ }catch(e){console.error("Seller decision:",e);$("adminStatus").textContent="Desizyon an pa t reyisi: "+(e.message||"Erè enkoni");if(card)card.querySelectorAll("button").forEach(b=>b.disabled=false)}
+}
+function renderProducts(){const q=$("searchInput").value.trim().toLowerCase();const list=allProducts.filter(p=>{const text=((p.name||"")+" "+(p.description||"")).toLowerCase();return(!q||text.includes(q))&&(!selectedCategory||p.category_id===selectedCategory)});if(!list.length){$("products").innerHTML=`<div class="empty"><strong>${escapeHTML(tr(q||selectedCategory?"noMatch":"emptyTitle"))}</strong>${escapeHTML(tr("emptyText"))}</div>`;return}$("products").innerHTML=list.map(p=>{const store=p.stores?.store_name||"Marché Facile",img=p.product_images?.[0]?.image_url,rawPhone=String(p.stores?.phone||"").replace(/[^0-9]/g,""),waPhone=rawPhone.startsWith("0")?"509"+rawPhone.slice(1):rawPhone;const waButton=rawPhone?`<a class="product-contact-wa" href="https://wa.me/${waPhone}?text=${encodeURIComponent("Bonjou, mwen enterese nan pwodwi "+p.name+" sou Marché Facile.")}" target="_blank" rel="noopener">💬 WhatsApp</a>`:"";const contact=`<div class="product-contact">${waButton}<button class="product-contact-app" type="button" data-product-chat="${escapeHTML(p.id)}">✉️ Kontakte machann lan sou Marché Facile</button></div>`;return `<article class="product-card"><div class="product-photo">${img?`<img src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}" loading="lazy">`:"🛍️"}</div><div class="product-info"><div class="product-name">${escapeHTML(p.name)}</div><div class="product-store">${escapeHTML(tr("store"))}: ${escapeHTML(store)}</div><div class="product-price">${formatPrice(p.price_htg)}</div><div class="stock">${escapeHTML(tr("stock"))}: ${Number(p.stock_quantity||0)}</div>${contact}</div></article>`}).join("");$("products").querySelectorAll("[data-product-chat]").forEach(b=>b.addEventListener("click",()=>{const p=allProducts.find(x=>x.id===b.dataset.productChat);const storeId=p?.stores?.id;if(storeId)startStoreChat(storeId);else showMessage("Ale nan seksyon Boutik ki toupre ou pou kontakte machann lan.")}))}
+function chatNotice(message){$("chatStatus").textContent=message||""}
+function openChat(){if(!currentUser){openAuth("login");showMessage("Konekte pou itilize mesaj yo.");return}$("chatOverlay").classList.add("show");loadChatConversations()}
+function renderChatList(){const box=$("chatList");if(!chatConversations.length){box.innerHTML='<p class="hint">Pa gen konvèsasyon. Chwazi yon boutik pou kòmanse.</p>';return}box.innerHTML=chatConversations.map(c=>{const label=c.stores?.store_name||"Konvèsasyon";return `<button class="chat-thread-btn ${activeConversation?.id===c.id?"active":""}" data-chat-id="${escapeHTML(c.id)}">${escapeHTML(label)}<br><small>${new Date(c.updated_at||c.created_at).toLocaleDateString()}</small></button>`}).join("")}
+async function loadChatConversations(){if(!currentUser)return;chatNotice("Ap chaje konvèsasyon yo...");try{const {data,error}=await client.from("store_conversations").select("id,store_id,customer_id,created_at,updated_at,stores(store_name,owner_id)").order("updated_at",{ascending:false});if(error)throw error;chatConversations=data||[];renderChatList();if(activeConversation&&chatConversations.some(c=>c.id===activeConversation.id)){activeConversation=chatConversations.find(c=>c.id===activeConversation.id);await loadChatMessages()}else if(chatConversations.length){await selectChatConversation(chatConversations[0].id)}else{$("chatTitle").textContent="Pa gen konvèsasyon";$ ("chatMessages").innerHTML='<p class="hint">Chwazi yon boutik pou kòmanse yon konvèsasyon.</p>';chatNotice("")}}catch(e){console.error("Chat list:",e);chatNotice("Nou pa kapab chaje konvèsasyon yo: "+e.message)}}
+async function startStoreChat(storeId){if(!currentUser){openAuth("login");return}const store=allStores.find(s=>s.id===storeId);if(!store)return;$("chatOverlay").classList.add("show");chatNotice("Ap louvri konvèsasyon...");try{let {data,error}=await client.from("store_conversations").select("id,store_id,customer_id,created_at,updated_at,stores(store_name,owner_id)").eq("store_id",storeId).eq("customer_id",currentUser.id).maybeSingle();if(error)throw error;if(!data){const created=await client.from("store_conversations").insert({store_id:storeId,customer_id:currentUser.id}).select("id,store_id,customer_id,created_at,updated_at,stores(store_name,owner_id)").single();if(created.error)throw created.error;data=created.data}activeConversation=data;await loadChatConversations();await selectChatConversation(data.id)}catch(e){console.error("Start chat:",e);chatNotice(e.message.includes("row-level security")||e.code==="42501"?"Boutik sa a pa kapab resevwa nouvo konvèsasyon kounye a. Verifye abònman machann nan.":"Nou pa kapab louvri konvèsasyon an: "+e.message)}}
+async function selectChatConversation(id){activeConversation=chatConversations.find(c=>c.id===id)||activeConversation;if(!activeConversation)return;renderChatList();$("chatTitle").textContent=activeConversation.stores?.store_name||"Konvèsasyon";await loadChatMessages()}
+async function loadChatMessages(){if(!activeConversation)return;chatNotice("Ap chaje mesaj yo...");try{const {data,error}=await client.from("store_messages").select("id,sender_id,message_text,created_at").eq("conversation_id",activeConversation.id).order("created_at",{ascending:true});if(error)throw error;$("chatMessages").innerHTML=(data||[]).length?(data||[]).map(m=>`<div class="chat-bubble ${m.sender_id===currentUser.id?"mine":""}">${escapeHTML(m.message_text)}<span class="chat-time">${new Date(m.created_at).toLocaleString()}</span></div>`).join(""):'<p class="hint">Pa gen mesaj ankò. Kòmanse konvèsasyon an.</p>';$ ("chatMessages").scrollTop=$("chatMessages").scrollHeight;chatNotice("")}catch(e){console.error("Load messages:",e);chatNotice("Erè pandan chajman mesaj yo: "+e.message)}}
+async function sendChatMessage(e){e.preventDefault();if(!currentUser||!activeConversation)return;const input=$("chatInput"),message=input.value.trim();if(!message)return;const send=$("chatForm").querySelector("button");send.disabled=true;chatNotice("Ap voye mesaj...");try{const {error}=await client.from("store_messages").insert({conversation_id:activeConversation.id,sender_id:currentUser.id,message_text:message});if(error)throw error;input.value="";await loadChatMessages()}catch(err){console.error("Send message:",err);chatNotice(err.code==="42501"||/row-level security/i.test(err.message)?"Abònman boutik la ka ekspire, oswa ou pa gen dwa voye mesaj sa a.":"Mesaj la pa voye: "+err.message)}finally{send.disabled=false}}
+function sellerDashMessage(message){const el=$("sellerDashboardMessage");el.textContent=message;el.classList.add("show")}
+function clearSellerDashMessage(){const el=$("sellerDashboardMessage");el.textContent="";el.classList.remove("show")}
+async function openSellerDashboard(){if(!currentUser){openAuth("login");return}$ ("sellerDashboardOverlay").classList.add("show");$("sellerDashboardContent").innerHTML="<p class='hint'>Ap chaje enfòmasyon boutik ou...</p>";clearSellerDashMessage();await loadSellerDashboard()}
+async function loadSellerDashboard(){
+ try{
+  const {data:stores,error:storeError}=await client.from("stores").select("id,store_name,status,owner_id").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(1);
+  if(storeError)throw storeError;
+  if(!stores||!stores.length){$("sellerDashboardContent").innerHTML="<div class='seller-card'><strong>Ou poko gen boutik ki asosye ak kont sa a.</strong><p class='seller-note'>Premye etap la se soumèt demann vandè a epi tann administrasyon apwouve boutik la. Apre apwobasyon, espas sa a ap montre abònman ou.</p></div>";return}
+  sellerStore=stores[0];
+  const [{data:subs,error:subError},{data:payments,error:payError},{data:receivers,error:receiverError}]=await Promise.all([
+   client.from("seller_subscriptions").select("status,amount_htg,starts_at,expires_at,updated_at").eq("store_id",sellerStore.id).limit(1),
+   client.from("seller_subscription_payments").select("id,amount_htg,payment_method,provider_reference,status,submitted_at,admin_note").eq("store_id",sellerStore.id).order("submitted_at",{ascending:false}).limit(10),
+   client.from("platform_payment_receivers").select("payment_method,receiver_phone,receiver_name").eq("is_active",true).order("payment_method")
+  ]);
+  if(subError)throw subError;if(payError)throw payError;if(receiverError)throw receiverError;
+  const sub=subs?.[0]||null;
+  const active=!!sub&&sub.status==="active"&&sub.expires_at&&new Date(sub.expires_at)>new Date();
+  const date=v=>v?new Date(v).toLocaleDateString("fr-HT"):"—";
+  const status=active?"Abònman aktif":(sub?.status==="active"?"Abònman ekspire":"Pa gen abònman aktif");
+  const methods=(receivers||[]).filter(r=>!!r.receiver_phone);
+  const methodLabel=m=>m==="moncash"?"MonCash":"NatCash";
+  const receiverCards=methods.map(r=>`<div class="seller-history"><b>${methodLabel(r.payment_method)}</b><br>Nimewo pou resevwa peman: <strong>${escapeHTML(r.receiver_phone||"Pa konfigire")}</strong>${r.receiver_name?`<br>Non kont lan: ${escapeHTML(r.receiver_name)}`:""}</div>`).join("");
+  const methodOptions=methods.map(r=>`<option value="${escapeHTML(r.payment_method)}">${methodLabel(r.payment_method)}</option>`).join("");
+  const paymentUnavailable=!methods.length;
+  $("sellerDashboardContent").innerHTML=`<div class="seller-card"><strong>${escapeHTML(sellerStore.store_name||"Boutik mwen")}</strong><p class="seller-note">Estati boutik: ${escapeHTML(sellerStore.status||"—")}</p><span class="seller-status">${status}</span><div class="seller-grid"><div><p class="seller-note">Pri abònman</p><strong>500 HTG / mwa · 4 plan disponib</strong></div><div><p class="seller-note">Ekspire</p><strong>${date(sub?.expires_at)}</strong></div></div></div><div id="sellerProductManager"></div>
+  <div class="seller-card"><strong>Kont ofisyèl Marché Facile pou peman</strong><p class="seller-note">Voye montan plan ou chwazi a sou youn nan kont ki aktive yo. Verifye nimewo a byen anvan ou fè tranzaksyon an.</p>${receiverCards||"<p class='seller-note'>Pa gen metòd peman ki aktive pou kounye a. Tanpri tann administrasyon an konfigire kont ofisyèl yo.</p>"}</div>
+  <div class="seller-card"><strong>Soumèt peman abònman</strong><p class="seller-note">Chwazi plan ou anvan ou peye. Apre sa, antre referans tranzaksyon an epi mete foto oswa PDF resi a. Administrasyon ap verifye peman an anvan abònman an aktive.</p><form id="sellerSubscriptionForm" class="seller-form"><label for="subscriptionPlan">Plan abònman</label><select id="subscriptionPlan" required><option value="500">1 mwa — 500 HTG</option><option value="1250">3 mwa — 1 250 HTG</option><option value="2500">6 mwa — 2 500 HTG</option><option value="5000">1 ane — 5 000 HTG</option></select><p class="seller-note" id="subscriptionPlanAmount">Montan pou peye: 500 HTG</p><label for="subscriptionMethod">Metòd peman</label><select id="subscriptionMethod" required ${paymentUnavailable?"disabled":""}>${methodOptions||"<option value=''>Pa gen metòd disponib</option>"}</select><label for="subscriptionReference">Nimewo referans tranzaksyon</label><input id="subscriptionReference" maxlength="160" required placeholder="Antre referans peman an" ${paymentUnavailable?"disabled":""}><label for="subscriptionPhone">Nimewo telefòn ki fè peman an</label><input id="subscriptionPhone" maxlength="30" placeholder="Eg. 509XXXXXXXX" ${paymentUnavailable?"disabled":""}><label for="subscriptionProof">Prèv peman (foto oswa PDF)</label><input id="subscriptionProof" type="file" accept="image/*,application/pdf" required ${paymentUnavailable?"disabled":""}><p class="seller-note">Fichye a dwe pi piti pase 5 MB.</p>${paymentUnavailable?"<p class='seller-note'><b>Peman sou entènèt poko disponib:</b> administrasyon an poko aktive yon kont peman konplè.</p>":""}<button class="btn btn-pink wide" type="submit" ${paymentUnavailable?"disabled":""}>Voye peman pou verifikasyon</button></form></div>
+  <div class="seller-card"><strong>Istwa peman</strong>${(payments||[]).length?payments.map(p=>`<div class="seller-history"><b>${escapeHTML(p.payment_method||"").toUpperCase()} · ${Number(p.amount_htg||500).toLocaleString("fr-FR")} HTG</b><br>Referans: ${escapeHTML(p.provider_reference||"—")}<br>Estati: ${escapeHTML(p.status||"—")} · ${date(p.submitted_at)}${p.admin_note?`<br>Nòt: ${escapeHTML(p.admin_note)}`:""}</div>`).join(""):"<p class='seller-note'>Pa gen peman soumèt ankò.</p>"}</div>`;
+  $("subscriptionPlan").addEventListener("change",e=>{$("subscriptionPlanAmount").textContent="Montan pou peye: "+Number(e.target.value).toLocaleString("fr-FR")+" HTG";});
+  if(!paymentUnavailable){$("sellerSubscriptionForm").addEventListener("submit",submitSellerSubscription);}
+  await loadSellerProductManager(active);
+ }catch(e){console.error("Seller dashboard:",e);$("sellerDashboardContent").innerHTML=`<div class='seller-card'><strong>Nou pa kapab chaje espas vandè a.</strong><p class='seller-note'>${escapeHTML(e.message||"Erè enkoni")}</p></div>`}
+}
+async function loadSellerProductManager(subscriptionActive){
+  const host=$("sellerProductManager");
+  if(!host||!sellerStore)return;
+  try{
+    const [{data:cats,error:catError},{data:products,error:productError}]=await Promise.all([
+      client.from("categories").select("id,name_ht,name_fr,name_en,is_active").eq("is_active",true).order("name_ht"),
+      client.from("products").select("id,name,description,price_htg,stock_quantity,status,category_id,product_images(image_url,position)").eq("store_id",sellerStore.id).order("created_at",{ascending:false})
+    ]);
+    if(catError)throw catError;if(productError)throw productError;
+    const categoryOptions=(cats||[]).map(c=>`<option value="${c.id}">${escapeHTML(c.name_ht||c.name_fr||c.name_en||"Kategori")}</option>`).join("");
+    const list=(products||[]).map(p=>{
+      const first=(p.product_images||[]).sort((a,b)=>(a.position||0)-(b.position||0))[0];
+      const statusLabel=p.status==="active"?"Pibliye":p.status==="paused"?"Sou poz":"Bouyon";
+      return `<article class="managed-product"><img src="${escapeHTML(first?.image_url||"")}" alt="${escapeHTML(p.name)}" onerror="this.style.visibility='hidden'"><div><div class="managed-product-name">${escapeHTML(p.name)} · ${statusLabel}</div>${subscriptionActive?`<div class="managed-product-fields"><input aria-label="Non pwodwi" data-edit-name="${p.id}" value="${escapeHTML(p.name)}" maxlength="180"><input aria-label="Pri HTG" data-edit-price="${p.id}" type="number" min="1" step="1" value="${Number(p.price_htg)}"><input aria-label="Kantite an stock" data-edit-stock="${p.id}" type="number" min="0" step="1" value="${Number(p.stock_quantity)}"><select aria-label="Estati pwodwi" data-edit-status="${p.id}"><option value="draft" ${p.status==="draft"?"selected":""}>Bouyon</option><option value="active" ${p.status==="active"?"selected":""}>Pibliye</option><option value="paused" ${p.status==="paused"?"selected":""}>Sou poz</option></select></div><div class="managed-product-actions"><button type="button" data-save-product="${p.id}">Sove chanjman</button></div>`:`<div class="seller-note">${Number(p.price_htg).toLocaleString("fr-HT")} HTG · Stock: ${Number(p.stock_quantity)} · ${statusLabel}</div>`}</div></article>`;
+    }).join("");
+    host.innerHTML=`<section class="product-manager"><h3>Jesyon pwodwi mwen yo</h3><p class="seller-note">Ajoute pwodwi, mete pri an goud, kantite ki disponib ak foto. Ou ka modifye pwodwi ou yo pandan abònman an aktif.</p>${subscriptionActive&&sellerStore.status==="active"?`<form id="sellerProductForm" class="product-manager-grid"><label class="full" for="newProductName">1. Non pwodwi a *</label><input class="full" id="newProductName" maxlength="180" required placeholder="Egzanp: Soulye espò pou gason"><label for="newProductCategory">2. Kategori</label><select id="newProductCategory"><option value="">Chwazi kategori (opsyonèl)</option>${categoryOptions}</select><label for="newProductPrice">3. Pri an goud (HTG) *</label><input id="newProductPrice" type="number" min="1" step="1" required placeholder="Egzanp: 2500"><label for="newProductStock">4. Kantite disponib *</label><input id="newProductStock" type="number" min="0" step="1" required value="1" placeholder="Egzanp: 5"><label class="full" for="newProductDescription">5. Deskripsyon pwodwi a</label><textarea class="full" id="newProductDescription" maxlength="3000" placeholder="Dekri pwodwi a, gwosè, koulè oswa lòt detay..."></textarea><label class="full" for="newProductImages">6. Foto pwodwi a * (1 a 5 foto)</label><input class="full" id="newProductImages" type="file" accept="image/jpeg,image/png,image/webp" multiple required><p class="seller-note full">Chwazi foto ki klè. JPG, PNG oswa WEBP; chak foto dwe pi piti pase 5 MB.</p><button class="btn btn-pink full" type="submit">Pibliye pwodwi mwen an</button></form>`:`<p class="seller-note">${sellerStore.status!=="active"?"Boutik la poko aktif. Tann administrasyon apwouve boutik la.":"Abònman ou pa aktif. Renouvle abònman ou pou ajoute oswa modifye pwodwi. Pwodwi ki deja pibliye yo rete vizib."}</p>`}<div id="sellerProductsList">${list||"<p class='seller-note'>Ou poko ajoute okenn pwodwi.</p>"}</div><div class="message" id="sellerProductMessage"></div></section>`;
+    if(subscriptionActive&&sellerStore.status==="active"){
+      $("sellerProductForm").addEventListener("submit",createSellerProduct);
+      host.querySelectorAll("[data-save-product]").forEach(b=>b.addEventListener("click",()=>saveSellerProduct(b.dataset.saveProduct)));
+    }
+  }catch(err){console.error("Seller product manager:",err);host.innerHTML=`<div class="seller-card"><strong>Jesyon pwodwi yo pa disponib kounye a.</strong><p class="seller-note">${escapeHTML(err.message||"Erè enkoni")}</p></div>`}
+}
+function sellerProductNotice(message,isError=false){const el=$("sellerProductMessage");if(!el)return;el.textContent=message;el.style.display="block";el.style.background=isError?"#FEECEC":"#EAF7EF";el.style.color=isError?"#A32121":"#176B3A"}
+async function createSellerProduct(e){
+  e.preventDefault();if(!currentUser||!sellerStore)return;
+  const form=e.currentTarget,btn=form.querySelector("button[type=submit]"),name=$("newProductName").value.trim(),category_id=$("newProductCategory").value||null,price_htg=Number($("newProductPrice").value),stock_quantity=Number($("newProductStock").value),description=$("newProductDescription").value.trim()||null,files=Array.from($("newProductImages").files||[]);
+  if(!name||!Number.isFinite(price_htg)||price_htg<=0||!Number.isInteger(stock_quantity)||stock_quantity<0){sellerProductNotice("Verifye non, pri ak kantite pwodwi a.",true);return}
+  if(files.length<1||files.length>5){sellerProductNotice("Chwazi ant 1 ak 5 foto pwodwi.",true);return}
+  for(const f of files){if(!["image/jpeg","image/png","image/webp"].includes(f.type)){sellerProductNotice("Foto yo dwe JPG, PNG oswa WEBP.",true);return}if(f.size>5*1024*1024){sellerProductNotice("Chak foto dwe pi piti pase 5 MB.",true);return}}
+  btn.disabled=true;btn.textContent="Ap pibliye pwodwi a...";
+  let uploaded=[],imageRowsSaved=false;
+  try{
+    const productId=crypto.randomUUID();
+    const {error:insertError}=await client.from("products").insert({id:productId,store_id:sellerStore.id,category_id,name,description,price_htg,stock_quantity,status:"draft"});
+    if(insertError)throw insertError;
+    const imageRows=[];
+    for(let i=0;i<files.length;i++){
+      const file=files[i],ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+      const path=`${sellerStore.id}/${productId}/${Date.now()}-${i+1}.${ext}`;
+      const {error:uploadError}=await client.storage.from("product-images").upload(path,file,{contentType:file.type,upsert:false});
+      if(uploadError)throw uploadError;uploaded.push(path);
+      const {data:{publicUrl}}=client.storage.from("product-images").getPublicUrl(path);
+      imageRows.push({product_id:productId,image_url:publicUrl,position:i+1});
+    }
+    const {error:imageError}=await client.from("product_images").insert(imageRows);if(imageError)throw imageError;imageRowsSaved=true;
+    const {error:publishError}=await client.from("products").update({status:"active"}).eq("id",productId).eq("store_id",sellerStore.id);if(publishError)throw publishError;
+    sellerDashMessage("Pwodwi a pibliye avèk siksè sou Marché Facile.");
+    await loadProducts();await loadSellerProductManager(true);
+  }catch(err){
+    console.error("Create seller product:",err);
+    sellerProductNotice("Nou pa rive pibliye pwodwi a: "+(err.message||"Erè enkoni")+". Si li te deja kreye, li ka rete kòm bouyon; verifye lis pwodwi yo anvan ou soumèt li ankò.",true);
+    if(uploaded.length&&!imageRowsSaved){try{await client.storage.from("product-images").remove(uploaded)}catch(cleanupErr){console.warn("Product image cleanup:",cleanupErr)}}
+  }finally{btn.disabled=false;btn.textContent="Ajoute epi pibliye pwodwi"}
+}
+async function saveSellerProduct(id){
+  const name=document.querySelector(`[data-edit-name="${id}"]`)?.value.trim(),price_htg=Number(document.querySelector(`[data-edit-price="${id}"]`)?.value),stock_quantity=Number(document.querySelector(`[data-edit-stock="${id}"]`)?.value),status=document.querySelector(`[data-edit-status="${id}"]`)?.value;
+  if(!name||!Number.isFinite(price_htg)||price_htg<=0||!Number.isInteger(stock_quantity)||stock_quantity<0||!["draft","active","paused"].includes(status)){sellerProductNotice("Verifye non, pri, kantite ak estati pwodwi a.",true);return}
+  try{const {error}=await client.from("products").update({name,price_htg,stock_quantity,status,updated_at:new Date().toISOString()}).eq("id",id).eq("store_id",sellerStore.id);if(error)throw error;sellerProductNotice("Chanjman pwodwi a anrejistre.");await loadProducts();await loadSellerProductManager(true)}catch(err){console.error("Save product:",err);sellerProductNotice("Nou pa rive sove chanjman yo: "+(err.message||"Erè enkoni"),true)}
+}
+async function submitSellerSubscription(e){
+ e.preventDefault();if(!currentUser||!sellerStore)return;
+ const form=e.currentTarget,btn=form.querySelector("button[type=submit]"),file=$("subscriptionProof").files[0],method=$("subscriptionMethod").value,reference=$("subscriptionReference").value.trim(),phone=$("subscriptionPhone").value.trim();
+ const amount=Number($("subscriptionPlan").value);
+ if(![500,1250,2500,5000].includes(amount)){sellerDashMessage("Plan abònman an pa valid.");return}
+ if(!file||!reference){sellerDashMessage("Tanpri mete referans tranzaksyon an ak prèv peman an.");return}
+ if(file.size>5*1024*1024){sellerDashMessage("Fichye a depase 5 MB. Chwazi yon fichye ki pi piti.");return}
+ if(!/^image\//.test(file.type)&&file.type!=="application/pdf"){sellerDashMessage("Prèv la dwe yon imaj oswa yon PDF.");return}
+ btn.disabled=true;btn.textContent="Ap verifye...";clearSellerDashMessage();
+ try{
+  const {data:receiver,error:receiverError}=await client.from("platform_payment_receivers").select("payment_method,receiver_phone,is_active").eq("payment_method",method).eq("is_active",true).maybeSingle();
+  if(receiverError)throw receiverError;
+  if(!receiver||!receiver.receiver_phone)throw new Error("Metòd peman sa a pa aktive oswa nimewo ofisyèl la poko konfigire. Pa voye lajan kounye a.");
+  const paymentId=crypto.randomUUID();
+  const ext=file.type==="application/pdf"?"pdf":(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path=`${sellerStore.id}/${paymentId}/proof.${ext}`;
+  const {error:uploadError}=await client.storage.from("seller-subscription-proofs").upload(path,file,{contentType:file.type,upsert:false});
+  if(uploadError)throw uploadError;
+  const {error:insertError}=await client.from("seller_subscription_payments").insert({id:paymentId,store_id:sellerStore.id,owner_id:currentUser.id,amount_htg:amount,payment_method:method,provider_reference:reference,payer_phone:phone||null,proof_storage_path:path,status:"pending"});
+  if(insertError){
+   const {error:cleanupError}=await client.storage.from("seller-subscription-proofs").remove([path]);
+   if(cleanupError){console.error("Subscription proof cleanup:",cleanupError);throw new Error(insertError.message+". Fichye prèv la ka toujou rete nan depo a; kontakte administrasyon an ak chemen fichye sa a: "+path)}
+   throw insertError;
+  }
+  sellerDashMessage("Peman an ak prèv la voye. Li an atant verifikasyon administrasyon an.");form.reset();await loadSellerDashboard();
+ }catch(err){console.error("Subscription payment:",err);sellerDashMessage("Nou pa rive voye peman an: "+(err.message||"Erè enkoni")+". Pa soumèt menm referans lan ankò anvan ou verifye istwa peman an.")}
+ finally{btn.disabled=false;btn.textContent="Voye peman pou verifikasyon"}
+}
+function sellerApplicationMessage(message,isError=false){const el=$("sellerApplicationMessage");el.textContent=message;el.style.color=isError?"#b42318":"#176b3a";el.style.display="block"}
+async function openSellerApplication(){
+  $("sellerOverlay").classList.remove("show");
+  if(!currentUser){openAuth("login");showMessage("Konekte sou kont ou anvan ou aplike kòm machann.");return}
+  $("sellerApplicationOverlay").classList.add("show");
+  $("sellerApplicationMessage").style.display="none";
+  const submit=$("sellerApplicationSubmit");submit.disabled=true;submit.textContent="Ap verifye...";
+  try{
+    const {data,error}=await client.from("seller_applications").select("id,business_name,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(1);
+    if(error)throw error;
+    if(data&&data.length){
+      const a=data[0];
+      const applicationStatus=String(a.status||"").trim().toLowerCase();
+      $("sellerApplicationForm").style.display="none";
+      if(applicationStatus==="approved"){
+        // Aplikasyon an deja apwouve: mennen vandè a dirèkteman nan peman abònman an.
+        $("sellerApplicationOverlay").classList.remove("show");
+        await openSellerDashboard();
+        sellerDashMessage("Felisitasyon! Aplikasyon boutik "+(a.business_name||"")+" an apwouve. Pou aktive vant yo, soumèt peman abònman 500 HTG pou 30 jou anba a.");
+      }else if(applicationStatus==="rejected"){
+        sellerApplicationMessage(`Aplikasyon pou ${a.business_name} la te rejte. Kontakte administrasyon Marché Facile pou plis enfòmasyon.`,true);
+      }else{
+        sellerApplicationMessage(`Ou deja soumèt yon demann pou ${a.business_name}. Estati demann lan: ${a.status}. Administrasyon an poko pran desizyon.`,false);
+      }
+    }
+    else{$("sellerApplicationForm").style.display="block";$("sellerApplicationForm").reset()}
+  }catch(err){console.error("Seller application lookup:",err);sellerApplicationFormMessage("Nou pa kapab verifye demann ou an: "+(err.message||"Erè enkoni"),true)}
+  finally{submit.disabled=false;submit.textContent="Soumèt demann mwen"}
+}
+function sellerApplicationFormMessage(message,isError=false){sellerApplicationMessage(message,isError)}
+async function submitSellerApplication(e){
+  e.preventDefault();if(!currentUser){openAuth("login");return}
+  const btn=$("sellerApplicationSubmit"),business_name=$("applicationBusinessName").value.trim(),phone=$("applicationPhone").value.trim(),address=$("applicationAddress").value.trim(),department=$("applicationDepartment").value||null,description=$("applicationDescription").value.trim()||null;
+  const identity_document_type=$("applicationIdentityType").value,identity_document_number=$("applicationIdentityNumber").value.trim();
+  const front=$("applicationIdentityFront").files[0],back=$("applicationIdentityBack").files[0],selfie=$("applicationSelfie").files[0];
+  if(!business_name||!phone||!address||!identity_document_type||!identity_document_number||!front||!back||!selfie){sellerApplicationMessage("Tanpri ranpli enfòmasyon boutik la epi mete twa foto obligatwa yo.",true);return}
+  const files=[front,back,selfie];
+  for(const f of files){if(!['image/jpeg','image/png','image/webp'].includes(f.type)){sellerApplicationMessage("Foto yo dwe JPG, PNG oswa WEBP sèlman.",true);return}if(f.size>5*1024*1024){sellerApplicationMessage("Chak foto dwe pi piti pase 5 MB.",true);return}}
+  btn.disabled=true;btn.textContent="Ap voye aplikasyon ak dokiman yo...";
+  let uploadedPaths=[];
+  try{
+    const applicationId=crypto.randomUUID();
+    const uploadOne=async(file,label)=>{
+      const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+      const path=`${currentUser.id}/${applicationId}/${label}.${ext}`;
+      const {error}=await client.storage.from('seller-kyc-documents').upload(path,file,{contentType:file.type,upsert:false});
+      if(error)throw error;uploadedPaths.push(path);return path;
+    };
+    const identity_front_path=await uploadOne(front,'identity-front');
+    const identity_back_path=await uploadOne(back,'identity-back');
+    const selfie_path=await uploadOne(selfie,'selfie');
+    const {error}=await client.from('seller_applications').insert({id:applicationId,user_id:currentUser.id,business_name,phone,address,department,description,status:'pending',identity_document_type,identity_document_number,identity_front_path,identity_back_path,selfie_path});
+    if(error)throw error;
+    $("sellerApplicationForm").reset();$("sellerApplicationForm").style.display="none";
+    sellerApplicationMessage("Aplikasyon ou ak twa dokiman idantite yo voye avèk siksè. Estati a se AN ATANT. Administrasyon Marché Facile dwe verifye dokiman yo anvan li apwouve ou.");
+  }catch(err){
+    console.error("Seller KYC application submit:",err);
+    if(uploadedPaths.length){try{await client.storage.from('seller-kyc-documents').remove(uploadedPaths)}catch(cleanupError){console.warn('KYC upload cleanup failed:',cleanupError)}}
+    sellerApplicationMessage("Nou pa rive soumèt aplikasyon an: "+(err.message||"Erè enkoni")+". Verifye koneksyon ou epi eseye ankò.",true);
+  }finally{btn.disabled=false;btn.textContent="Soumèt aplikasyon ak pyès mwen"}
+}
+async function loadCategories(){try{const {data,error}=await client.from("categories").select("id,slug");if(error)throw error;categoriesBySlug={};(data||[]).forEach(c=>{categoriesBySlug[c.slug]=c.id})}catch(e){console.error("Category loading:",e)}}
+async function loadProducts(){$("products").innerHTML=`<div class="empty">${escapeHTML(tr("loading"))}</div>`;try{const {data,error}=await client.from("products").select("id,name,description,price_htg,stock_quantity,category_id,stores!inner(store_name,status,phone),product_images(image_url,position)").eq("status","active").eq("stores.status","active").order("created_at",{ascending:false});if(error)throw error;allProducts=(data||[]).map(p=>({...p,product_images:(p.product_images||[]).sort((a,b)=>(a.position||0)-(b.position||0))}));renderProducts()}catch(e){console.error("Product loading:",e);$("products").innerHTML="<div class='empty'><strong>Nou pa kapab chaje pwodwi yo kounye a.</strong>Verifye koneksyon an oswa retounen pita.</div>"}}
+function distanceKm(a,b){const R=6371,toRad=x=>x*Math.PI/180,dLat=toRad(b.lat-a.lat),dLon=toRad(b.lng-a.lng),x=Math.sin(dLat/2)**2+Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function renderStores(){const dep=$("departmentFilter").value.trim().toLowerCase(),comm=$("communeFilter").value.trim().toLowerCase();let list=allStores.filter(s=>{const hay=[s.store_name,s.address,s.department].join(" ").toLowerCase();return(!dep||(s.department||"").toLowerCase()===dep)&&(!comm||hay.includes(comm))});if(userCoords){list=list.map(s=>({...s,_distance:s.latitude!=null&&s.longitude!=null?distanceKm(userCoords,{lat:Number(s.latitude),lng:Number(s.longitude)}):null})).sort((a,b)=>{if(a._distance==null)return 1;if(b._distance==null)return -1;return a._distance-b._distance})}if(!list.length){$("storeList").innerHTML=`<div class="empty">${escapeHTML(tr("storesEmpty"))}</div>`;return}$("storeList").innerHTML=list.map(s=>`<article class="store-card"><strong>${escapeHTML(s.store_name||"Boutik")}</strong><p>${escapeHTML(s.address||"")}</p><p>${escapeHTML(s.department||"")}</p>${s._distance!=null?`<span class="store-distance">${escapeHTML(tr("distance"))}: ${s._distance.toFixed(1)} km</span>`:""}<button class="chat-launch" data-chat-store="${escapeHTML(s.id)}">💬 Kontakte boutik la</button></article>`).join("")}
+async function loadStores(){$("storeList").innerHTML="<div class='empty'>Ap chaje boutik yo...</div>";try{const {data,error}=await client.from("stores").select("id,store_name,description,phone,address,department,latitude,longitude,status").eq("status","active").order("store_name");if(error)throw error;allStores=data||[];renderStores()}catch(e){console.error("Store loading:",e);$("storeList").innerHTML="<div class='empty'>Nou pa kapab chaje boutik yo kounye a.</div>"}}
+function requestLocation(){if(!navigator.geolocation){$("locationStatus").textContent=tr("gpsUnsupported");return}$("locationStatus").textContent="Ap chèche pozisyon ou...";navigator.geolocation.getCurrentPosition(pos=>{userCoords={lat:pos.coords.latitude,lng:pos.coords.longitude};$("locationStatus").textContent=tr("gpsReady");renderStores()},()=>{$("locationStatus").textContent=tr("gpsDenied")},{enableHighAccuracy:false,timeout:12000,maximumAge:300000})}
+$("storeList").addEventListener("click",e=>{const b=e.target.closest("[data-chat-store]");if(b)startStoreChat(b.dataset.chatStore)});
+$("chatClose").addEventListener("click",()=>$("chatOverlay").classList.remove("show"));
+$("chatOverlay").addEventListener("click",e=>{if(e.target===$("chatOverlay"))$("chatOverlay").classList.remove("show")});
+$("chatList").addEventListener("click",e=>{const b=e.target.closest("[data-chat-id]");if(b)selectChatConversation(b.dataset.chatId)});
+// Kamera KYC: ouvri kamera a dirèkteman, pran foto, epi mete fichye a nan input fòm nan.
+let kycCameraStream=null,kycCameraTarget=null;
+function closeKycCamera(){if(kycCameraStream){kycCameraStream.getTracks().forEach(t=>t.stop());kycCameraStream=null}$("kycCameraVideo").srcObject=null;$("kycCameraDialog").classList.remove("open");kycCameraTarget=null}
+async function openKycCamera(inputId,label,facing){
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){sellerApplicationMessage("Kamera a pa disponib sou paj sa a. Louvri sit la sou HTTPS nan Chrome, epi verifye pèmisyon Kamera a.",true);return}
+  try{
+    kycCameraTarget=$(inputId);$("kycCameraTitle").textContent=label;$("kycCameraDialog").classList.add("open");
+    kycCameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1600},height:{ideal:1200}}});
+    $("kycCameraVideo").srcObject=kycCameraStream;await $("kycCameraVideo").play();
+  }catch(err){closeKycCamera();console.error("KYC camera:",err);let msg=err.name==="NotAllowedError"?"Chrome oswa telefòn nan bloke aksè kamera a. Peze ikòn kadna bò adrès sit la > Permissions/Pèmisyon > Camera/Kamera > Allow/Pèmèt, epi rechaje paj la.":err.name==="NotFoundError"?"Nou pa jwenn kamera sou aparèy la.":"Nou pa kapab ouvri kamera a: "+(err.message||err.name);sellerApplicationMessage(msg,true)}
+}
+[ ["applicationIdentityFront","Pran foto devan pyès la","environment"],["applicationIdentityBack","Pran foto dèyè pyès la","environment"],["applicationSelfie","Pran selfie ou","user"] ].forEach(([id,label,facing])=>{
+ const input=$(id);input.removeAttribute("capture");const actions=document.createElement("div");actions.className="camera-actions";
+ const take=document.createElement("button");take.type="button";take.className="camera-take";take.textContent="📸 Pran foto";take.addEventListener("click",()=>openKycCamera(id,label,facing));
+ const gallery=document.createElement("button");gallery.type="button";gallery.className="camera-gallery";gallery.textContent="Chwazi nan galri";gallery.addEventListener("click",()=>input.click());
+ input.insertAdjacentElement("afterend",actions);actions.append(take,gallery);
+});
+$("kycCaptureBtn").addEventListener("click",()=>{if(!kycCameraTarget||!kycCameraStream)return;const video=$("kycCameraVideo"),canvas=$("kycCameraCanvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>{if(!blob){sellerApplicationMessage("Foto a pa kapab kreye. Eseye ankò.",true);return}const file=new File([blob],"kyc-photo.jpg",{type:"image/jpeg",lastModified:Date.now()});const dt=new DataTransfer();dt.items.add(file);kycCameraTarget.files=dt.files;kycCameraTarget.dispatchEvent(new Event("change",{bubbles:true}));closeKycCamera();sellerApplicationMessage("Foto a pare. Ou ka kontinye ak lòt foto yo.")},"image/jpeg",0.88)});
+$("kycCancelCamera").addEventListener("click",closeKycCamera);
+$("chatForm").addEventListener("submit",sendChatMessage);
+$("language").addEventListener("change",e=>{currentLanguage=e.target.value;localStorage.setItem("mf_language",currentLanguage);applyLanguage()});
+$("accountBtn").addEventListener("click",()=>openAuth(currentUser?"login":"login"));$("closeAuth").addEventListener("click",closeAuth);$("loginTab").addEventListener("click",()=>setMode("login"));$("signupTab").addEventListener("click",()=>setMode("signup"));
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();clearMessage();const email=$("email").value.trim(),password=$("password").value,btn=$("authSubmit");btn.disabled=true;btn.textContent="...";try{if(mode==="signup"){const fullName=$("fullName").value.trim();if(!fullName)throw new Error("Tanpri antre non konplè ou.");const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:fullName,preferred_language:currentLanguage}}});if(error)throw error;if(data.session){updateAccountDisplay(data.session.user);await refreshAdminAccess()}showMessage(tr("signupSuccess"))}else{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;updateAccountDisplay(data.user);await refreshAdminAccess();showMessage(tr("loginSuccess"));setTimeout(closeAuth,900)}}catch(err){showMessage(err.message||tr("error"))}finally{btn.disabled=false;btn.textContent=tr(mode)}});
+$("logoutBtn").addEventListener("click",async()=>{const {error}=await client.auth.signOut();if(error){showMessage(error.message);return}updateAccountDisplay(null);isAdministrator=false;hideAdminPage();$("adminBtn").style.display="none";setMode("login");showMessage("Ou dekonekte.")});
+client.auth.onAuthStateChange((_event,session)=>{updateAccountDisplay(session?.user||null);refreshAdminAccess().then(()=>{if(location.hash==="#administration"){if(currentUser&&isAdministrator)loadAdminDashboard();else hideAdminPage()}});if(session?.user&&$("chatOverlay").classList.contains("show"))loadChatConversations()});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();renderProducts();$("productSection").scrollIntoView({behavior:"smooth"})});
+$("clearCategory").addEventListener("click",()=>{selectedCategory=null;document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));renderProducts()});
+$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;const slug=b.dataset.category;const id=categoriesBySlug[slug]||null;selectedCategory=selectedCategory===id?null:id;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",!!selectedCategory&&categoriesBySlug[x.dataset.category]===selectedCategory));renderProducts();$("productSection").scrollIntoView({behavior:"smooth"})});
+$("shopNow").addEventListener("click",()=>$("productSection").scrollIntoView({behavior:"smooth"}));$("promoButton").addEventListener("click",()=>$("productSection").scrollIntoView({behavior:"smooth"}));
+$("locateBtn").addEventListener("click",requestLocation);$("filterStoresBtn").addEventListener("click",renderStores);$("departmentFilter").addEventListener("change",renderStores);$("communeFilter").addEventListener("keydown",e=>{if(e.key==="Enter")renderStores()});
+$("adminSellerList").addEventListener("click",e=>{const approve=e.target.closest("[data-approve-application]");const reject=e.target.closest("[data-reject-application]");if(approve)decideSellerApplication(approve.dataset.approveApplication,"approve");else if(reject)decideSellerApplication(reject.dataset.rejectApplication,"reject")});
+$("adminBtn").addEventListener("click",()=>{if(!isAdministrator){openAuth("login");return}location.hash="administration";loadAdminDashboard()});$("adminBackHome").addEventListener("click",()=>{hideAdminPage();location.hash=""});$("adminReload").addEventListener("click",()=>loadAdminDashboard("overview"));$("adminReloadSellers").addEventListener("click",()=>loadAdminDashboard("sellers"));document.querySelectorAll("[data-admin-tab]").forEach(b=>b.addEventListener("click",()=>setAdminTab(b.dataset.adminTab)));document.querySelectorAll("[data-receiver-form]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();saveReceiverSettings(f)}));$("adminLogout").addEventListener("click",async()=>{const {error}=await client.auth.signOut();if(error){alert(error.message);return}hideAdminPage();isAdministrator=false;currentUser=null;updateAccountDisplay(null);location.hash="";$("adminBtn").style.display="none"});window.addEventListener("hashchange",()=>{if(location.hash==="#administration"){if(currentUser&&isAdministrator)loadAdminDashboard();else{hideAdminPage();location.hash="";openAuth("login")}}else hideAdminPage()});
+$("sellerBtn").addEventListener("click",()=>{if(currentUser)openSellerApplication();else $("sellerOverlay").classList.add("show")});$("closeSeller").addEventListener("click",()=>$("sellerOverlay").classList.remove("show"));$("sellerContinue").addEventListener("click",()=>{$("sellerOverlay").classList.remove("show");openAuth("login")});$("sellerApplicationClose").addEventListener("click",()=>$ ("sellerApplicationOverlay").classList.remove("show"));$("sellerApplicationOverlay").addEventListener("click",e=>{if(e.target===$("sellerApplicationOverlay"))$("sellerApplicationOverlay").classList.remove("show")});$("sellerApplicationForm").addEventListener("submit",submitSellerApplication);
+$("authOverlay").addEventListener("click",e=>{if(e.target===$("authOverlay"))closeAuth()});$("sellerOverlay").addEventListener("click",e=>{if(e.target===$("sellerOverlay"))$("sellerOverlay").classList.remove("show")});
+$("openSellerDashboard").addEventListener("click",openSellerDashboard);$("sellerDashboardClose").addEventListener("click",()=>$ ("sellerDashboardOverlay").classList.remove("show"));$("sellerDashboardOverlay").addEventListener("click",e=>{if(e.target===$("sellerDashboardOverlay"))$("sellerDashboardOverlay").classList.remove("show")});
+$("year").textContent=new Date().getFullYear();
+(async()=>{applyLanguage();await loadCategories();await Promise.all([loadProducts(),loadStores()]);await refreshSession();if(location.hash==="#administration"){if(currentUser&&isAdministrator)loadAdminDashboard();else{hideAdminPage();location.hash=""}}})();
+</script>
+</body>
+</html>
